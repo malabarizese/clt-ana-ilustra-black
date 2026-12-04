@@ -126,6 +126,10 @@ section{position:relative;padding:var(--s10) 0}
   .rail-label{left:24px;opacity:1}
   .rails.on-right .rail-label{right:24px}
 }
+.rail-tool{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rail-tool .fly{position:absolute;inset:0;transform-origin:50% 95%}
+.doodles{position:absolute;left:0;top:0;width:100%;height:0;z-index:39;pointer-events:none}
+.doodles svg{position:absolute;overflow:visible}
 .ana-cross{position:absolute;left:0;right:0;top:0;width:100%;height:56px;color:var(--graphite);overflow:visible;pointer-events:none}
 /* ========== Hero ========== */
 .hero{padding:var(--s9) 0 var(--s10);overflow:hidden}
@@ -483,7 +487,7 @@ document.addEventListener('click',function(e){
   <div class="rail-track"></div><div class="rail-track r"></div>
   <div class="rail-line"></div><div class="rail-line r"></div>
   <div class="rail-x">
-    <div class="rail-tool"><div class="tilt">
+    <div class="rail-tool" title="Clique para desenhar"><div class="fly"><div class="tilt">
     <svg data-tool="lapis" class="show" viewBox="0 0 24 120" fill="none">
       <rect x="6" y="2" width="12" height="12" rx="2" fill="#FF8FA3"/>
       <rect x="6" y="13" width="12" height="7" fill="#BDBDB8"/><path d="M6 15.5h12M6 18h12" stroke="#8E8E8A" stroke-width=".8"/>
@@ -502,7 +506,7 @@ document.addEventListener('click',function(e){
       <rect x="5" y="54" width="14" height="10" fill="#F26B2A"/>
       <path d="M7 96h10v8H7z" fill="#3A3A3A"/><path d="M8.5 104h7l-1.6 12h-5z" fill="#F26B2A"/>
     </svg>
-    </div></div>
+    </div></div></div>
     <div class="rail-label"></div>
   </div>
 </div>
@@ -1033,6 +1037,76 @@ var PRAZO = new Date("2026-12-11T20:00:00-03:00");
   addEventListener("resize", function(){ paint(); onScroll(); });
   addEventListener("load", function(){ paint(); onScroll(); });
   paint(); frame();
+
+  /* ---------- brincadeira: clicar no lápis/marcador faz ele desenhar ----------
+     O instrumento sai para o lado, desenha uma figura com a ponta e volta. O desenho fica no fundo da página:
+     lápis = grafite claro; marcador verde ou laranja = traço na cor dele. */
+  (function(){
+    var NS = "http://www.w3.org/2000/svg", busy = false, count = 0,
+        reduce = matchMedia("(prefers-reduced-motion: reduce)").matches,
+        layer = document.createElement("div");
+    layer.className = "doodles"; layer.setAttribute("aria-hidden", "true");
+    layer.innerHTML = '<svg width="0" height="0" style="position:absolute"><defs><filter id="grafite" x="-10%" y="-10%" width="120%" height="120%">'+
+      '<feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" result="n"/>'+
+      '<feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>';
+    document.body.appendChild(layer);
+    var SHAPES = [
+      ["M50 8a42 42 0 1 1-.1 0", "M36 37v7", "M64 37v7", "M29 59q21 20 42 0"],
+      ["M50 86C22 66 8 47 14 30c6-16 28-19 36 0 8-19 30-16 36 0 6 17-8 36-36 56z"],
+      ["M50 31a19 19 0 1 1-.1 0", "M50 4v13", "M50 83v13", "M4 50h13", "M83 50h13", "M17 17l9 9", "M74 74l9 9", "M83 17l-9 9", "M26 74l-9 9"],
+      ["M50 6l11 28 30 2-23 19 8 30-26-17-26 17 8-30-23-19 30-2z"]
+    ];
+    function sectionIndex(){
+      var mid = scrollY + innerHeight*0.5, i = 0;
+      secs.forEach(function(s, k){ if (s.offsetTop <= mid) i = k; });
+      return i;
+    }
+    function tip(){ var r = tool.getBoundingClientRect(); return {x: r.left + r.width/2, y: r.top + r.height*0.95}; }
+    function draw(){
+      if (busy) return; busy = true;
+      var kind = cur || "lapis", lapis = kind === "lapis",
+          color = lapis ? "rgba(236,236,230,.55)" : colors[kind],
+          shape = SHAPES[(sectionIndex() + count++) % SHAPES.length],
+          size = Math.round(Math.min(120, Math.max(80, innerWidth*0.22))),
+          dir = rails.classList.contains("on-right") ? -1 : 1, t0 = tip(),
+          cx = Math.max(size/2 + 8, Math.min(innerWidth - size/2 - 8, t0.x + dir*(size/2 + 34))),
+          cy = Math.max(size/2 + 90, Math.min(innerHeight - size/2 - 70, t0.y - size*0.4)),
+          svg = document.createElementNS(NS, "svg"), g = document.createElementNS(NS, "g");
+      svg.setAttribute("viewBox", "0 0 100 100"); svg.setAttribute("width", size); svg.setAttribute("height", size);
+      svg.style.left = (cx - size/2) + "px"; svg.style.top = (scrollY + cy - size/2) + "px";
+      g.setAttribute("transform", "rotate(" + (Math.random()*16 - 8).toFixed(1) + " 50 50)");
+      if (lapis) g.setAttribute("filter", "url(#grafite)");
+      svg.appendChild(g); layer.appendChild(svg);
+      while (layer.querySelectorAll("svg").length > 13) layer.removeChild(layer.querySelectorAll("svg")[1]);
+      var paths = shape.map(function(d){
+        var p = document.createElementNS(NS, "path");
+        p.setAttribute("d", d); p.setAttribute("fill", "none"); p.setAttribute("stroke", color);
+        p.setAttribute("stroke-width", lapis ? 2.4 : 5.5); p.setAttribute("stroke-linecap", "round"); p.setAttribute("stroke-linejoin", "round");
+        if (!lapis) p.setAttribute("stroke-opacity", ".9");
+        g.appendChild(p); var L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p._L = L; return p;
+      });
+      if (reduce){ paths.forEach(function(p){ p.style.strokeDashoffset = 0 }); busy = false; return; }
+      var fly = tool.querySelector(".fly"), total = paths.reduce(function(a, p){ return a + p._L }, 0),
+          dur = 1500, start = null, pose = "rotate(" + (dir*-28) + "deg)";
+      function pointAt(p, l){ var q = p.getPointAtLength(l), m = p.getScreenCTM(), pt = svg.createSVGPoint(); pt.x = q.x; pt.y = q.y; return pt.matrixTransform(m); }
+      function place(pt, t){ var b = tip(); fly.style.transition = t || "none"; fly.style.transform = "translate(" + (pt.x - b.x) + "px," + (pt.y - b.y) + "px) " + pose; }
+      place(pointAt(paths[0], 0), "transform .35s cubic-bezier(.2,.8,.2,1)");
+      setTimeout(function(){
+        requestAnimationFrame(function step(ts){
+          if (start === null) start = ts;
+          var done = Math.min(1, (ts - start)/dur) * total, acc = 0, last = null;
+          paths.forEach(function(p){
+            var l = Math.max(0, Math.min(p._L, done - acc));
+            p.style.strokeDashoffset = p._L - l; if (done >= acc) last = [p, l]; acc += p._L;
+          });
+          if (last) place(pointAt(last[0], last[1]));
+          if (done < total) requestAnimationFrame(step);
+          else { fly.style.transition = "transform .5s cubic-bezier(.2,.8,.2,1)"; fly.style.transform = ""; setTimeout(function(){ busy = false }, 500); }
+        });
+      }, 360);
+    }
+    tool.addEventListener("click", draw);
+  })();
 
   /* ---------- barra fixa no mobile ---------- */
   var sticky = document.getElementById("sticky"), heroCta = document.querySelector(".hero .js-combo"), offerCard = document.querySelector(".offer-card");
