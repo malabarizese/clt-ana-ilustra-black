@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- PRIMEIRA VERSÃO (26/12/2026): escondida de buscadores até o e-book novo e o checkout estarem prontos. -->
+<meta name="robots" content="noindex">
+<title>E-book 30 Dias de Croquis · Ana Baronceli</title>
+<meta name="description" content="O e-book da arquiteta Ana Baronceli: 30 tutoriais passo a passo de janelas, portas, fachadas, paisagens e mobiliários. Um croqui por dia, só com lápis e papel.">
+<meta name="theme-color" content="#faf8f3">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="E-book 30 Dias de Croquis · Ana Baronceli">
+<meta property="og:description" content="30 tutoriais passo a passo para soltar o traço. Um croqui por dia, só com lápis e papel.">
+<link rel="canonical" href="https://black.anabaronceli.com.br/ebook/">
+<meta property="og:url" content="https://black.anabaronceli.com.br/ebook/">
+<meta property="og:image" content="https://black.anabaronceli.com.br/ebook/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="E-book 30 Dias de Croquis, da Ana Baronceli, com a mão dela desenhando uma fachada a lápis">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23faf8f3'/%3E%3Cg transform='rotate(45 32 32)'%3E%3Crect x='26' y='6' width='12' height='36' fill='%23c5f77e' stroke='%231c1c1a' stroke-width='2'/%3E%3Cpath d='M26 42h12l-6 14z' fill='%231c1c1a'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="design-system/fonts/manrope-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="design-system/tokens.css">
+<link rel="stylesheet" href="design-system/ana.css">
+<style>
+/* Página do e-book: só layout. Cores, tipo, espaço e componentes vêm do design system (tokens.css + ana.css). */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:var(--s10)}
+body{margin:0;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.nowrap{white-space:nowrap}
+.pular{position:absolute;left:-9999px;top:0;z-index:100;background:var(--lima);color:var(--lima-tinta);padding:var(--s2) var(--s3);border-radius:var(--raio-md)}
+.pular:focus{left:var(--s4);top:var(--s4)}
+.wrap{max-width:var(--ab-largura);margin:0 auto;padding:0 var(--s5)}
+.sec{padding:var(--s9) 0}
+.faixa{background:var(--papel-fundo)}
+.cab{display:grid;gap:var(--s3);max-width:680px;margin-bottom:var(--s7)}
+.cab h2{font-size:36px;line-height:40px}
+.cab .lead{color:var(--tinta-suave)}
+
+/* Navegação: barra flutuante */
+.nav{position:fixed;z-index:50;top:var(--s3);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:var(--s4);width:max-content;max-width:calc(100% - var(--s6));padding:var(--s2) var(--s2) var(--s2) var(--s5);border:1px solid var(--linha);border-radius:var(--raio-pill);background:rgba(250,248,243,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.nav__marca{font-weight:700;font-size:16px;line-height:24px;letter-spacing:-0.02em;text-decoration:none;white-space:nowrap}
+.nav__prod{display:none;font-size:14px;line-height:20px;color:var(--tinta-suave);white-space:nowrap}
+.nav .ab-btn{font-size:14px;line-height:20px;padding:var(--s2) var(--s4)}
+
+/* Abertura */
+.hero{padding:var(--s11) 0 var(--s9)}
+.hero__grade{display:grid;gap:var(--s8);align-items:center}
+.hero__texto{display:grid;gap:var(--s4);justify-items:start;max-width:680px}
+.hero h1{font-size:36px;line-height:40px;max-width:680px}
+.hero h1 br{display:none}
+.hero .lead{color:var(--tinta-suave);max-width:560px}
+.hero__cta{margin-top:var(--s2)}
+.hero__prova{display:flex;gap:var(--s3);align-items:center;margin-top:var(--s2);padding-top:var(--s4);border-top:1px solid var(--linha);font-size:14px;line-height:20px;color:var(--tinta-suave);max-width:480px}
+.hero__prova img{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 20%;flex:none;border:1.5px solid var(--contorno)}
+.hero__prova b{color:var(--tinta);font-weight:600}
+.hero__visual{position:relative;max-width:400px;width:100%;margin:0 auto;padding:0 0 var(--s9)}
+.hero__visual .livro--capa{position:relative;z-index:1;width:70%;transform:rotate(-2.5deg)}
+.hero__visual .livro--tras{position:absolute;right:0;top:var(--s8);width:58%;transform:rotate(4deg)}
+.hero__visual .livro--tras .eb-corpo{padding-left:54%;justify-content:center}
+.hero__visual .livro--tras .eb-etapas__l{grid-template-columns:1fr;gap:4cqw;text-align:center}
+.hero__visual .livro--tras .eb-etapas__l div{padding:5cqw 2cqw}
+.hero__visual .livro--tras .eb-etapas__l em{font-size:11cqw}
+.hero__visual .livro--tras .eb-etapas__l b{font-size:4.6cqw}
+.hero__visual .ab-nota{position:absolute;z-index:2;left:var(--s5);bottom:0;max-width:240px;transform:rotate(-3deg)}
+
+/* Miniaturas das páginas do e-book (o mesmo desenho do PDF novo, em cqw) */
+.ab-ebook *{box-sizing:border-box}
+.ab-ebook .t-cap{margin:1cqw 0 3cqw;font:500 10.5cqw/1 var(--font-serif);letter-spacing:-0.01em;text-wrap:balance}
+.ab-ebook .t-num{font:400 11cqw/1 var(--font-hand);color:var(--folha-lima)}
+.ab-ebook p{font-size:3.3cqw;line-height:1.5;margin:2.9cqw 0 0;text-wrap:pretty}
+.ab-ebook p b{font-weight:700}
+.ab-ebook__in{padding:8cqw 9.5cqw 6.5cqw}
+.ab-ebook__cab{font-size:1.75cqw}
+.ab-ebook__pe{font-size:2cqw;padding-top:3cqw}
+.ab-ebook__pe .ab-mao{font-size:2.9cqw}
+.ab-ebook .ab-rotulo{font-size:1.9cqw;line-height:1.4;color:var(--folha-suave)}
+.eb-corpo{flex:1;min-height:0;display:flex;flex-direction:column;padding-top:5cqw}
+.eb-pn{font:700 2.1cqw/1 var(--font-sans);letter-spacing:.08em}
+.eb-kick{font:400 3.6cqw/1.3 var(--font-hand);color:var(--folha-lima);display:flex;align-items:center;gap:1.4cqw}
+.eb-kick::before{content:"";width:4cqw;height:.35cqw;background:currentColor;border-radius:1cqw}
+.eb-capa{position:absolute;inset:0;display:flex;flex-direction:column;padding:8cqw 9.5cqw 7cqw}
+.eb-capa__top{display:flex;justify-content:space-between}
+.eb-capa__img{width:calc(100% + 19cqw);max-width:none;margin:3cqw -9.5cqw 0;aspect-ratio:4/3;object-fit:cover}
+.eb-capa__tit{margin-top:2.5cqw}
+.eb-capa__tit .t{margin:1.5cqw 0 0;font:500 13.5cqw/.95 var(--font-serif);letter-spacing:-.015em}
+.eb-capa__pe{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;font-size:2.4cqw;color:var(--folha-suave)}
+.eb-capa__pe .ab-mao{font:400 4.4cqw/1 var(--font-hand);color:var(--folha-tinta)}
+.eb-ciclo{margin:6cqw 0 3cqw;padding:5cqw;border:1px solid var(--folha-suave);border-radius:1.6cqw}
+.eb-ciclo__f{display:flex;flex-wrap:wrap;align-items:center;gap:1.5cqw 2.2cqw;margin-top:2.5cqw;font:700 4.4cqw/1.25 var(--font-sans);letter-spacing:-.02em}
+.eb-ciclo__f i{font:400 5cqw/1 var(--font-hand);font-style:normal;color:var(--folha-lima)}
+.eb-etapas{margin:4cqw 0 2cqw;text-align:center}
+.eb-etapas__l{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5cqw}
+.eb-etapas__l div{border:.3cqw solid var(--contorno);border-radius:1.6cqw;padding:3cqw 1.5cqw 3.4cqw}
+.eb-etapas__l em{display:block;font:400 7cqw/1 var(--font-hand);font-style:normal;color:var(--folha-lima)}
+.eb-etapas__l b{display:block;margin-top:1cqw;font:700 3.2cqw/1.2 var(--font-sans);letter-spacing:-.01em}
+.eb-etapas__s svg{width:4.2cqw;height:7cqw;margin:1.5cqw 0;color:var(--folha-tinta)}
+.eb-etapas__f{font:700 4.3cqw/1.3 var(--font-sans);letter-spacing:-.02em}
+.eb-passos{margin:auto 0;display:grid}
+.eb-passos div{display:grid;grid-template-columns:14cqw 1fr;align-items:center;padding:3.5cqw 0;border-top:1px solid var(--linha)}
+.eb-passos div:last-child{border-bottom:1px solid var(--linha)}
+.eb-passos em{font:400 12cqw/1 var(--font-hand);font-style:normal;color:var(--folha-lima)}
+.eb-passos span{font:400 5cqw/1.2 var(--font-hand)}
+.eb-trilha{margin-top:2cqw}
+.eb-trilha__i{display:grid;grid-template-columns:25cqw 1fr;gap:3cqw;align-items:center;padding:1.9cqw 0;border-top:1px solid var(--linha)}
+.eb-trilha__i:last-child{border-bottom:1px solid var(--linha)}
+.eb-trilha__n{font:400 5.2cqw/1 var(--font-hand)}
+.eb-trilha__i p{margin:.6cqw 0 0;font-size:2.75cqw;line-height:1.4}
+.eb-p09 .t-cap{font-size:8cqw;margin-bottom:2cqw}
+
+/* Frase que acende */
+.frase{padding:var(--s10) 0}
+.frase p{font-size:36px;line-height:40px;font-weight:700;letter-spacing:-0.02em;max-width:680px;margin:0 auto;text-wrap:balance}
+.frase .p{opacity:.28;transition:opacity .5s var(--ab-ease)}
+.frase .p.on{opacity:1}
+.frase__ass{display:block;margin-top:var(--s5);max-width:680px;margin-left:auto;margin-right:auto;color:var(--tinta-suave)}
+
+/* Problema e solução */
+.porque{display:grid;gap:var(--s7);align-items:start}
+.porque__texto{display:grid;gap:var(--s4);max-width:640px}
+.porque__texto h2{font-size:36px;line-height:40px}
+.porque__texto p{color:var(--tinta-suave)}
+.porque .ab-caderno{max-width:480px;width:100%;transform:rotate(1deg)}
+
+/* Passos */
+.passos{display:grid;gap:var(--s6);list-style:none;margin:0;padding:0}
+.passos li{display:grid;gap:var(--s2);align-content:start;padding-top:var(--s4);border-top:1.5px solid var(--contorno)}
+.passos .n{font:400 48px/48px var(--font-hand);color:var(--lima-texto)}
+.passos h3{font-size:24px;line-height:32px}
+.passos p{color:var(--tinta-suave)}
+
+/* Os 30 dias */
+.trilha{list-style:none;margin:0;padding:0;max-width:800px;border-top:1.5px solid var(--contorno)}
+.trilha li{display:grid;grid-template-columns:1fr;gap:var(--s1);padding:var(--s4) 0;border-bottom:1px solid var(--linha)}
+.trilha__n{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s4)}
+.trilha h3{font-size:24px;line-height:32px}
+.trilha .ab-rotulo{white-space:nowrap}
+.trilha p{color:var(--tinta-suave)}
+.leva{display:grid;gap:var(--s4);margin-top:var(--s7)}
+.leva .ab-card__corpo{gap:var(--s3)}
+.leva svg{width:32px;height:32px;color:var(--lima-texto)}
+
+/* Por dentro: páginas em fila, com rolagem lateral no celular */
+.paginas{display:flex;gap:var(--s5);overflow-x:auto;scroll-snap-type:x mandatory;padding:var(--s3) var(--s5) var(--s6);margin:0 calc(var(--s5) * -1);scrollbar-width:thin}
+.paginas figure{flex:0 0 72%;max-width:320px;scroll-snap-align:center;display:grid;gap:var(--s3)}
+.paginas figcaption{font:400 16px/24px var(--font-hand);color:var(--tinta-suave);text-align:center}
+.paginas__dica{font-size:14px;line-height:20px;color:var(--tinta-suave);margin-top:var(--s2)}
+
+/* Alunas */
+.alunas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s6) var(--s4);padding-top:var(--s3)}
+.alunas figcaption{font-size:12px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alunas .ab-polaroid{padding:var(--s2) var(--s1) var(--s3)}
+
+/* Oferta */
+.oferta{display:grid;gap:var(--s7);align-items:center}
+.oferta__livro{display:none;max-width:280px;width:100%;margin:0 auto;transform:rotate(-2deg)}
+.plano{position:relative;background:var(--papel-alto);border:1.5px solid var(--contorno);border-radius:var(--raio-xl);padding:var(--s6) var(--s5);display:flex;flex-direction:column;gap:var(--s4);max-width:520px;width:100%;margin:0 auto}
+.plano h3{font-size:24px;line-height:32px}
+.plano__sub{color:var(--tinta-suave);margin-top:calc(var(--s2) * -1)}
+.plano .ab-preco{gap:var(--s2) var(--s4);padding:var(--s2) 0}
+.plano .ab-preco__num{font-size:72px}
+.plano .ab-preco__moeda{font-size:24px;line-height:32px;margin-top:var(--s2)}
+.plano .ab-checks li{padding:var(--s1) 0;min-height:0}
+.plano .ab-btn{width:100%;white-space:normal;text-align:center;margin-top:var(--s2)}
+.abre{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s4);margin-bottom:var(--s6)}
+.abre p{color:var(--tinta-suave);max-width:520px}
+.abre[hidden]{display:none}
+.seguro{display:flex;align-items:center;gap:var(--s2);font-size:14px;line-height:20px;color:var(--tinta-suave)}
+.seguro svg{width:20px;height:20px;flex:none}
+.garantia{display:flex;gap:var(--s4);align-items:flex-start;margin-top:var(--s6);padding:var(--s5);border:1px solid var(--linha);border-radius:var(--raio-lg);background:var(--papel);max-width:800px}
+.garantia svg{flex:none;width:32px;height:32px;color:var(--lima-texto)}
+.garantia p{color:var(--tinta-suave)}
+.garantia b{color:var(--tinta);font-weight:600}
+
+/* Quem ensina */
+.ana{display:grid;gap:var(--s7);align-items:center}
+.ana__foto{max-width:360px;width:100%;margin:0 auto}
+.ana__texto{display:grid;gap:var(--s4);max-width:640px}
+.ana__texto h2{font-size:36px;line-height:40px}
+.ana__texto p{color:var(--tinta-suave)}
+.ana__links{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s2)}
+
+/* FAQ e fechamento */
+.faq-ajuda{margin-top:var(--s6);display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s4);color:var(--tinta-suave)}
+.fim{padding:var(--s10) 0;text-align:center}
+.fim .wrap{display:grid;gap:var(--s4);justify-items:center}
+.fim h2{font-size:36px;line-height:40px;max-width:680px}
+.fim p{color:var(--tinta-suave);max-width:520px}
+.fim .ab-btn-nota{justify-content:center}
+.rodape{border-top:1px solid var(--linha);padding:var(--s7) 0;font-size:14px;line-height:20px;color:var(--tinta-suave)}
+.rodape .wrap{display:grid;gap:var(--s4)}
+.rodape__nome{font:400 20px/28px var(--font-hand);color:var(--tinta)}
+.rodape__sup{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4)}
+
+/* Surgir ao rolar (só com JS) */
+.js .rv{opacity:0;transform:translateY(var(--s6));transition:opacity .7s var(--ab-ease),transform .7s var(--ab-ease)}
+.js .rv.on{opacity:1;transform:none}
+
+/* Modo rascunho: abra a página com ?rascunho para ver o que falta */
+.lacuna{display:none}
+.rascunho .lacuna{display:block;margin-top:var(--s4);padding:var(--s3) var(--s4);border:2px dashed var(--terracota);border-radius:var(--raio-md);background:var(--papel-alto);color:var(--terracota-texto);font-size:14px;line-height:20px;max-width:640px;text-align:left}
+.rascunho .lacuna b{display:block;font-size:12px;line-height:16px;letter-spacing:.08em;text-transform:uppercase}
+.rascunho .pend{box-shadow:inset 0 -2px 0 var(--terracota)}
+.rascunho-aviso{display:none}
+.rascunho .rascunho-aviso{display:block;position:fixed;z-index:60;left:var(--s3);right:var(--s3);bottom:var(--s3);padding:var(--s2) var(--s4);border-radius:var(--raio-md);background:var(--tinta);color:var(--papel);font-size:14px;line-height:20px;text-align:center}
+
+@media (min-width:480px){
+  .nav__prod{display:inline}
+}
+@media (min-width:720px){
+  .passos{grid-template-columns:repeat(3,1fr)}
+  .leva{grid-template-columns:repeat(3,1fr)}
+  .trilha li{grid-template-columns:320px 1fr;gap:var(--s5);align-items:baseline}
+  .alunas{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .alunas figcaption{font-size:14px;line-height:20px}
+  .alunas .ab-polaroid{padding:var(--s2) var(--s2) var(--s3)}
+  .frase p{font-size:48px;line-height:48px}
+  .oferta{grid-template-columns:.8fr 1.2fr}
+  .oferta__livro{display:block}
+  .plano{margin:0}
+}
+@media (min-width:960px){
+  .sec{padding:var(--s10) 0}
+  .hero{padding:calc(var(--s11) + var(--s7)) 0 var(--s10)}
+  .hero__grade{grid-template-columns:1.15fr .85fr}
+  .hero h1{font-size:48px;line-height:48px}
+  .hero h1 br{display:inline}
+  .cab h2,.porque__texto h2,.ana__texto h2{font-size:48px;line-height:48px}
+  .fim h2{font-size:60px;line-height:60px}
+  .porque{grid-template-columns:1.1fr .9fr;gap:var(--s9)}
+  .ana{grid-template-columns:.8fr 1.2fr;gap:var(--s9)}
+  .frase{padding:var(--s11) 0}
+  .frase p{font-size:60px;line-height:60px}
+  .paginas{overflow:visible;margin:0;padding:var(--s3) 0 0;display:grid;grid-template-columns:repeat(4,1fr)}
+  .paginas figure{max-width:none}
+  .paginas__dica{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{transform:none;transition:opacity .3s}
+  .frase .p{transition:none}
+}
+</style>
+<script>
+/* ===== Configuração da oferta =====
+   preco: muda o preço em todos os pontos da página e nos eventos de rastreamento.
+   checkout: cole o link do checkout da Greenn. Com o link, os botões de compra ligam sozinhos
+   e o aviso "Em breve" some. Sem ele, o botão da oferta fica desligado. */
+var EBOOK = {
+  preco: 25,        // provisório (L, 26/12/2026). Ex.: 19.9
+  checkout: ''      // ex.: 'https://payfast.greenn.com.br/XXXXXX'
+};
+</script>
+<meta name="p:domain_verify" content="4a7d545e2684c98b45a8b2964d389254"/>
+<!-- Rastreamento da Ana: os mesmos IDs das páginas da Ilustra Black e do Clube (sem o Hotmart Launcher, porque o e-book vai para a Greenn) -->
+<!-- Google tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y42FG24PFL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Y42FG24PFL');
+</script>
+<!-- Pinterest Tag -->
+<script>
+!function(e){if(!window.pintrk){window.pintrk = function () {
+window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var
+  n=window.pintrk;n.queue=[],n.version="3.0";var
+  t=document.createElement("script");t.async=!0,t.src=e;var
+  r=document.getElementsByTagName("script")[0];
+  r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
+pintrk('load', '2613730600041');
+pintrk('page');
+pintrk('track', 'pagevisit');
+</script>
+<noscript><img height="1" width="1" style="display:none;" alt="" src="https://ct.pinterest.com/v3/?event=init&tid=2613730600041&noscript=1" /></noscript>
+<!-- end Pinterest Tag -->
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','914470052362036');
+fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'E-book 30 Dias de Croquis',content_category:'ebook',value:EBOOK.preco,currency:'BRL'});
+/* Clique em botão que leva ao checkout: InitiateCheckout com o valor do e-book */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a.js-comprar[href^="http"]'); if(!a) return;
+  var nome='E-book 30 Dias de Croquis';
+  fbq('track','InitiateCheckout',{content_name:nome,content_category:'ebook',value:EBOOK.preco,currency:'BRL'});
+  try{gtag('event','begin_checkout',{currency:'BRL',value:EBOOK.preco,items:[{item_name:nome}]})}catch(_){}
+  try{pintrk('track','addtocart',{value:EBOOK.preco,currency:'BRL'})}catch(_){}
+},true);
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=914470052362036&ev=PageView&noscript=1" alt=""></noscript>
+<!-- End Meta Pixel -->
+<script>document.documentElement.classList.add('js');if(/[?&]rascunho\b/.test(location.search))document.documentElement.classList.add('rascunho')</script>
+</head>
+<body class="ab">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<nav class="nav" aria-label="Principal">
+  <a class="nav__marca" href="#topo" aria-current="page">Ana Baronceli</a>
+  <span class="nav__prod"><span class="nowrap">E-book</span> 30 Dias de Croquis</span>
+  <a class="ab-btn" href="#oferta">Quero o e-book</a>
+</nav>
+
+<main id="conteudo">
+
+<!-- 1. Abertura -->
+<header class="hero ab-malha" id="topo">
+  <div class="wrap hero__grade">
+    <div class="hero__texto">
+      <span class="ab-kicker">e-book 30 dias de croquis</span>
+      <h1>Solte o traço em <span class="ab-grifo ab-grifo--anima">30 dias</span>,<br> com um croqui por dia</h1>
+      <p class="lead">O <span class="nowrap">e-book</span> da arquiteta Ana Baronceli para estudantes e profissionais de arquitetura e design. São 30 tutoriais passo a passo, e você só precisa de um lápis e de uma folha.</p>
+      <div class="hero__cta">
+        <a class="ab-btn ab-btn--grande js-comprar" href="#oferta">Quero o e-book <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+        <p class="ab-btn-nota"><span class="pend"><span data-preco>R$&nbsp;25</span> à vista</span><span>PDF para celular, tablet ou impressão</span><span class="pend">Garantia de 7 dias</span></p>
+      </div>
+      <p class="hero__prova"><img src="img/ana.jpg" alt="" width="96" height="96"><span><b>Mais de 3.000 alunos</b> já aprenderam a desenhar com a Ana. A maioria chegou sem experiência nenhuma.</span></p>
+    </div>
+    <div class="hero__visual">
+      <div class="ab-ebook livro--capa" role="img" aria-label="Capa do e-book 30 Dias de Croquis, com a mão da Ana desenhando uma fachada a lápis">
+        <div class="eb-capa" aria-hidden="true">
+          <div class="eb-capa__top"><span class="ab-rotulo"><span class="nowrap">E-book</span></span><span class="ab-rotulo">Ana Baronceli</span></div>
+          <img class="eb-capa__img" src="img/traco.jpg" alt="" width="900" height="675" fetchpriority="high">
+          <div class="eb-capa__tit"><div class="eb-kick">tutoriais simples, passo a passo</div><div class="t">30 Dias de <span class="ab-grifo">Croquis</span></div></div>
+          <div class="eb-capa__pe"><span class="ab-mao">Ana Baronceli</span><span>@anabaronceli_arq</span></div>
+        </div>
+      </div>
+      <div class="ab-ebook livro--tras" aria-hidden="true"><div class="ab-ebook__in">
+        <div class="ab-ebook__cab"><span></span><span>As etapas</span></div>
+        <div class="eb-corpo">
+          <div class="eb-etapas__l"><div><em>1</em><b>Aquecer</b></div><div><em>2</em><b>Dominar proporções</b></div><div><em>3</em><b>Sombrear</b></div></div>
+        </div>
+        <div class="ab-ebook__pe"><span></span><span class="eb-pn">13</span></div>
+      </div></div>
+      <div class="ab-nota" aria-hidden="true"><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 34C8 20 20 10 40 8M31 3l10 5-7 9"/></svg><span>só lápis e papel</span></div>
+      <div class="lacuna"><b>Falta: a capa de verdade</b>A foto da capa aqui é provisória (veio da página da Black). A capa original está no PDF, que não baixou pelo Drive por ter 31 MB.</div>
+    </div>
+  </div>
+</header>
+
+<!-- 2. Frase que acende ao rolar -->
+<section class="frase faixa" aria-label="A ideia do e-book">
+  <div class="wrap">
+    <p id="frase">Desenhar não é dom. É passo a passo, um lápis e 30 dias de prática.</p>
+    <span class="frase__ass ab-mao">capítulo 3, o mito do dom</span>
+  </div>
+</section>
+
+<!-- 3. Problema e solução -->
+<section class="sec">
+  <div class="wrap porque">
+    <div class="porque__texto rv">
+      <span class="ab-kicker">por que você trava</span>
+      <h2>Não falta talento. Falta um <span class="ab-grifo">método</span></h2>
+      <p class="lead">Muita gente desiste do croqui ainda na faculdade porque nunca viu um método com começo, meio e fim. Sobra a folha em branco e a impressão de que desenhar é para quem nasceu sabendo.</p>
+      <p>O <span class="nowrap">e-book</span> troca essa impressão por uma sequência só: aquecer o traço, acertar as proporções e sombrear. Depois você repete a sequência em 30 desenhos, um por dia, do mais simples ao mais detalhado.</p>
+    </div>
+    <div class="ab-caderno ab-folha ab-folha--malha rv">
+      <h3>É para você se</h3>
+      <ul class="ab-checks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Estuda ou trabalha com arquitetura ou design e foge do desenho à mão</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Trava diante da folha em branco</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Acha que desenho é para quem tem dom</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Parou de desenhar faz tempo e quer voltar</li>
+      </ul>
+      <p class="ab-caderno__pe">marcou um? continua aqui</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Como funciona: o método -->
+<section class="sec faixa">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="ab-kicker">o método</span>
+      <h2>Três etapas que valem para qualquer desenho</h2>
+      <p class="lead">Antes dos 30 dias, a Ana ensina a sequência que você vai repetir em todos eles.</p>
+    </div>
+    <ol class="passos">
+      <li class="rv"><span class="n" aria-hidden="true">1</span><h3>Aqueça o traço</h3><p>Um exercício rápido antes de cada desenho, para soltar a mão e atravessar o pânico da folha em branco.</p></li>
+      <li class="rv"><span class="n" aria-hidden="true">2</span><h3>Acerte as proporções</h3><p>Você aprende a enxergar geometrias básicas em qualquer cena e a começar pelas maiores, somando os detalhes aos poucos.</p></li>
+      <li class="rv"><span class="n" aria-hidden="true">3</span><h3>Sombreie</h3><p>Com a escala de tons e o mapa de sombras, você define a direção da luz e sabe onde fica o claro e onde fica o escuro.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5. Os 30 dias e o que você leva -->
+<section class="sec">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="ab-kicker">os 30 dias</span>
+      <h2>Cinco temas, <span class="ab-grifo">seis desenhos</span> em cada um</h2>
+      <p class="lead">Cada dia traz um tutorial ilustrado. A dificuldade sobe aos poucos, da vista frontal de uma janela até a perspectiva de um móvel.</p>
+    </div>
+    <ol class="trilha">
+      <li class="rv"><div class="trilha__n"><h3>Janelas</h3><span class="ab-rotulo">dias 1 a 6</span></div><p>Proporções geométricas com poucos detalhes.</p></li>
+      <li class="rv"><div class="trilha__n"><h3>Portas</h3><span class="ab-rotulo">dias 7 a 12</span></div><p>Proporções geométricas com mais detalhes.</p></li>
+      <li class="rv"><div class="trilha__n"><h3>Fachadas</h3><span class="ab-rotulo">dias 13 a 18</span></div><p>As mesmas proporções, agora em cenas inteiras.</p></li>
+      <li class="rv"><div class="trilha__n"><h3>Paisagens</h3><span class="ab-rotulo">dias 19 a 24</span></div><p>Enquadramento e profundidade.</p></li>
+      <li class="rv"><div class="trilha__n"><h3>Mobiliários</h3><span class="ab-rotulo">dias 25 a 30</span></div><p>Perspectiva, transformando cubos em objetos.</p></li>
+    </ol>
+    <div class="leva">
+      <article class="ab-card rv"><div class="ab-card__corpo">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="22" height="20" rx="3"/><path d="M5 13h22M11 4v6M21 4v6M11 20l3 3 7-7"/></svg>
+        <h3>Um desenho pronto por dia</h3>
+        <p>Você nunca precisa decidir o que desenhar. Abre o <span class="nowrap">e-book</span>, segue o tutorial do dia e fecha com um croqui terminado.</p>
+      </div></article>
+      <article class="ab-card rv"><div class="ab-card__corpo">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 26l3-9L21 5l6 6-12 12-9 3zM18 8l6 6"/></svg>
+        <h3>Só lápis e papel</h3>
+        <p>A Ana fez todo o acabamento do <span class="nowrap">e-book</span> com lápis de escrever, para ninguém depender de material caro.</p>
+      </div></article>
+      <article class="ab-card rv"><div class="ab-card__corpo">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 25h6v-6h6v-6h6V7h4"/><path d="M5 25v2h22"/></svg>
+        <h3>Do simples ao detalhado</h3>
+        <p>Você começa por vistas frontais, o caminho mais fácil para dominar proporção, e só depois entra em perspectiva.</p>
+      </div></article>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Por dentro do e-book -->
+<section class="sec faixa">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="ab-kicker">por dentro</span>
+      <h2>Feito para ler e desenhar junto</h2>
+      <p class="lead">Texto curto, letra grande e uma etapa por vez. Estas são algumas páginas.</p>
+    </div>
+    <div class="paginas" tabindex="0" role="group" aria-label="Páginas do e-book">
+      <figure class="rv">
+        <div class="ab-ebook" aria-hidden="true">
+          <div class="eb-capa">
+            <div class="eb-capa__top"><span class="ab-rotulo"><span class="nowrap">E-book</span></span><span class="ab-rotulo">Ana Baronceli</span></div>
+            <img class="eb-capa__img" src="img/traco.jpg" alt="" loading="lazy" width="900" height="675">
+            <div class="eb-capa__tit"><div class="eb-kick">tutoriais simples, passo a passo</div><div class="t">30 Dias de <span class="ab-grifo">Croquis</span></div></div>
+            <div class="eb-capa__pe"><span class="ab-mao">Ana Baronceli</span><span>@anabaronceli_arq</span></div>
+          </div>
+        </div>
+        <figcaption>a capa</figcaption>
+      </figure>
+      <figure class="rv">
+        <div class="ab-ebook" aria-hidden="true"><div class="ab-ebook__in">
+          <div class="ab-ebook__cab"><span>30 Dias de Croquis</span><span>O mito do “dom”</span></div>
+          <div class="eb-corpo">
+            <p>Às vezes pode ser um sonho que você deixou de lado por anos, e com um passo a passo e motivação nós podemos resgatar.</p>
+            <div class="eb-ciclo"><div class="ab-rotulo">O ciclo é o seguinte</div><div class="eb-ciclo__f"><span>Motivação</span><i>+</i><span>Passo a passo claro</span><i>=</i><span class="ab-grifo">Suas ideias no papel</span></div></div>
+            <p>Como fazer isso? Eu vou te mostrar nos próximos capítulos deste <span class="nowrap">e-book</span>.</p>
+          </div>
+          <div class="ab-ebook__pe"><span class="ab-mao">Ana Baronceli</span><span class="eb-pn">09</span></div>
+        </div></div>
+        <figcaption>o mito do dom</figcaption>
+      </figure>
+      <figure class="rv">
+        <div class="ab-ebook" aria-hidden="true"><div class="ab-ebook__in">
+          <div class="ab-ebook__cab"><span>30 Dias de Croquis</span><span>As etapas</span></div>
+          <div class="eb-corpo">
+            <p>Primeiro, compreender a importância de aquecer antes da prática; depois, como você vai planejar as etapas do desenho; e, por fim, como aplicar sombra.</p>
+            <div class="eb-passos"><div><em>1</em><span>aquecer antes da prática</span></div><div><em>2</em><span>planejar as etapas do desenho</span></div><div><em>3</em><span>aplicar sombra</span></div></div>
+          </div>
+          <div class="ab-ebook__pe"><span class="ab-mao">Ana Baronceli</span><span class="eb-pn">14</span></div>
+        </div></div>
+        <figcaption>as três etapas</figcaption>
+      </figure>
+      <figure class="rv">
+        <div class="ab-ebook eb-p09" aria-hidden="true"><div class="ab-ebook__in">
+          <div class="ab-ebook__cab"><span>30 Dias de Croquis</span><span>Os 30 dias</span></div>
+          <div class="eb-corpo">
+            <div class="t-num">09</div><div class="eb-kick">começam aqui</div><div class="t-cap">Seus 30 dias de prática</div>
+            <div class="eb-trilha">
+              <div class="eb-trilha__i"><div class="eb-trilha__n">Janelas</div><div><div class="ab-rotulo">dias 1 a 6</div><p>Proporções geométricas com poucos detalhes.</p></div></div>
+              <div class="eb-trilha__i"><div class="eb-trilha__n">Portas</div><div><div class="ab-rotulo">dias 7 a 12</div><p>Proporções geométricas de forma mais detalhada.</p></div></div>
+              <div class="eb-trilha__i"><div class="eb-trilha__n">Fachadas</div><div><div class="ab-rotulo">dias 13 a 18</div><p>Proporções geométricas de forma mais detalhada.</p></div></div>
+              <div class="eb-trilha__i"><div class="eb-trilha__n">Paisagens</div><div><div class="ab-rotulo">dias 19 a 24</div><p>Noção de enquadramento e de profundidade.</p></div></div>
+              <div class="eb-trilha__i"><div class="eb-trilha__n">Mobiliários</div><div><div class="ab-rotulo">dias 25 a 30</div><p>Perspectiva, transformando cubos em objetos.</p></div></div>
+            </div>
+          </div>
+          <div class="ab-ebook__pe"><span class="ab-mao">Ana Baronceli</span><span class="eb-pn">22</span></div>
+        </div></div>
+        <figcaption>o mapa dos 30 dias</figcaption>
+      </figure>
+    </div>
+    <p class="paginas__dica">Arraste para o lado para ver mais páginas.</p>
+    <div class="lacuna"><b>Falta: páginas dos tutoriais</b>Aqui entram duas ou três páginas de tutorial com os desenhos da Ana (uma janela, uma fachada, um móvel). Dependem do PDF original, que não baixou pelo Drive (31 MB, limite de 10 MB), ou dos desenhos em alta que vamos pedir a ela. Lembrete: a página mostra o design novo, então só recebe anúncio quando o PDF novo estiver no checkout.</div>
+  </div>
+</section>
+
+<!-- 7. Prova -->
+<section class="sec">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="ab-kicker">quem já desenha com a ana</span>
+      <h2>Mais de 3.000 alunos, a maioria começando do zero</h2>
+      <p class="lead">Estes desenhos são de alunas dos cursos dela, já com cor e marcador. O <span class="nowrap">e-book</span> é o passo anterior: traço, proporção e sombra a lápis.</p>
+    </div>
+    <div class="alunas">
+      <figure class="ab-polaroid ab-folha rv"><span class="ab-fita"></span><img src="img/aluna-1.jpg" alt="Croqui de sala pintado com marcadores, post de @sketchsssss" loading="lazy" width="700" height="942"><figcaption>@sketchsssss</figcaption></figure>
+      <figure class="ab-polaroid ab-polaroid--dir ab-folha rv"><span class="ab-fita"></span><img src="img/aluna-2.jpg" alt="Sketchbook com croqui de cozinha pintado com marcadores, post de @estudiommarq" loading="lazy" width="700" height="952"><figcaption>@estudiommarq</figcaption></figure>
+      <figure class="ab-polaroid ab-folha rv"><span class="ab-fita"></span><img src="img/aluna-3.jpg" alt="Croqui de casa com jardim pintado com marcadores, post de @camilarodrigues_arq" loading="lazy" width="700" height="695"><figcaption>@camilarodrigues_arq</figcaption></figure>
+      <figure class="ab-polaroid ab-polaroid--dir ab-folha rv"><span class="ab-fita"></span><img src="img/aluna-4.jpg" alt="Croqui de prédio pintado com marcadores, post de @isaoliveira.arq" loading="lazy" width="700" height="969"><figcaption>@isaoliveira.arq</figcaption></figure>
+    </div>
+    <div class="lacuna"><b>Falta: prova do <span class="nowrap">e-book</span></b>Estas fotos são as da página da Black, de alunas dos cursos. O ideal aqui são desenhos a lápis de quem fez os 30 dias e um ou dois depoimentos. Confirmar com a Ana se o número de 3.000 alunos (está no texto do <span class="nowrap">e-book</span>) continua atual.</div>
+  </div>
+</section>
+
+<!-- 8. Oferta -->
+<section class="sec faixa" id="oferta">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="ab-kicker">a oferta</span>
+      <h2>Comece hoje os seus <span class="ab-grifo">30 dias</span></h2>
+    </div>
+    <div class="abre rv" id="abre">
+      <span class="ab-selo">Em breve</span>
+      <p>As vendas por esta página ainda não abriram. O botão abaixo começa a funcionar assim que a versão nova do <span class="nowrap">e-book</span> estiver pronta.</p>
+    </div>
+    <div class="oferta">
+      <div class="ab-ebook oferta__livro rv" aria-hidden="true">
+        <div class="eb-capa">
+          <div class="eb-capa__top"><span class="ab-rotulo"><span class="nowrap">E-book</span></span><span class="ab-rotulo">Ana Baronceli</span></div>
+          <img class="eb-capa__img" src="img/traco.jpg" alt="" loading="lazy" width="900" height="675">
+          <div class="eb-capa__tit"><div class="eb-kick">tutoriais simples, passo a passo</div><div class="t">30 Dias de <span class="ab-grifo">Croquis</span></div></div>
+          <div class="eb-capa__pe"><span class="ab-mao">Ana Baronceli</span><span>@anabaronceli_arq</span></div>
+        </div>
+      </div>
+      <article class="plano rv">
+        <h3><span class="nowrap">E-book</span> 30 Dias de Croquis</h3>
+        <p class="plano__sub">PDF com 30 tutoriais passo a passo</p>
+        <div class="ab-preco pend">
+          <span class="ab-preco__valor"><span class="ab-preco__moeda">R$</span><span class="ab-preco__num" data-preco-num>25</span></span>
+          <span class="ab-preco__lado"><span class="ab-preco__de">pagamento único</span><span class="ab-preco__parcela">o <span class="nowrap">e-book</span> fica com você</span></span>
+        </div>
+        <ul class="ab-checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>30 tutoriais, um para cada dia</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Janelas, portas, fachadas, paisagens e mobiliários</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>O método da Ana: aquecimento, proporções, luz e sombra</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>PDF para ler no celular, no tablet ou imprimir</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span class="pend">Garantia de 7 dias</span></li>
+        </ul>
+        <a class="ab-btn ab-btn--grande js-comprar js-oferta" data-aberto="Quero o e-book" aria-disabled="true" role="link">Em breve</a>
+        <p class="seguro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="pend">Pagamento seguro pela Greenn</span></p>
+        <div class="lacuna"><b>Falta</b>Link do checkout da Greenn (o <span class="nowrap">e-book</span> vai ser recadastrado lá). O preço de R$ 25 é provisório: em 2025 o <span class="nowrap">e-book</span> saía por R$ 19,90. Para trocar, mude o número no bloco EBOOK, no começo do arquivo.</div>
+      </article>
+    </div>
+    <div class="garantia rv">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4l10 4v7c0 6-4 10-10 13C10 25 6 21 6 15V8l10-4z"/><path d="M11 16l4 4 6-7"/></svg>
+      <p><b>Garantia de 7 dias.</b> <span class="pend">Se o <span class="nowrap">e-book</span> não for para você, peça o reembolso em até 7 dias depois da compra e receba o valor de volta.</span></p>
+    </div>
+    <div class="lacuna"><b>Falta: condições</b>Garantia e formas de pagamento como ficarem no cadastro da Greenn (Pix, cartão, parcelas). Order bumps e aulas de upsell, se continuarem, entram no checkout e não nesta página.</div>
+  </div>
+</section>
+
+<!-- 9. Quem ensina -->
+<section class="sec">
+  <div class="wrap ana">
+    <figure class="ab-polaroid ab-folha ana__foto rv">
+      <span class="ab-fita"></span>
+      <img src="img/ana.jpg" alt="Ana Baronceli segurando um pote de lápis de cor" loading="lazy" width="800" height="1000">
+      <figcaption>Ana Baronceli</figcaption>
+    </figure>
+    <div class="ana__texto rv">
+      <span class="ab-kicker">quem escreveu</span>
+      <h2>Ana Baronceli</h2>
+      <p class="lead">Arquiteta e urbanista desde 2016, apaixonada por desenho desde sempre.</p>
+      <p>Já teve escritório próprio, trabalhou com obras e projetos e deu aula na universidade. Desde 2018 trabalha profissionalmente com ilustração, com workshops, cursos e clientes nacionais e internacionais.</p>
+      <p>Ela começou a desenhar só com o básico: lápis, folha sulfite e lápis de cor. Foi assim que aprendeu a focar na técnica, e é essa técnica que ela ensina no <span class="nowrap">e-book</span>.</p>
+      <div class="ana__links">
+        <a class="ab-btn ab-btn--fantasma" href="https://www.instagram.com/anabaronceli_arq/" target="_blank" rel="noopener">@anabaronceli_arq</a>
+        <a class="ab-btn ab-btn--fantasma" href="https://anabaronceli.com.br/portfolio" target="_blank" rel="noopener">Portfólio da Ana</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Dúvidas -->
+<section class="sec faixa">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="ab-kicker">dúvidas frequentes</span>
+      <h2>Antes de você perguntar</h2>
+    </div>
+    <div class="ab-faq">
+      <details><summary>Preciso saber desenhar?<i></i></summary><div class="ab-faq__resp"><p>Não. A maioria dos alunos da Ana chegou sem experiência nenhuma. O <span class="nowrap">e-book</span> começa pelo aquecimento do traço e sobe a dificuldade aos poucos.</p></div></details>
+      <details><summary>Que material eu preciso?<i></i></summary><div class="ab-faq__resp"><p>Lápis e papel. A Ana fez todos os desenhos do <span class="nowrap">e-book</span> com lápis de escrever, de propósito, para ninguém ficar esperando o material ideal.</p></div></details>
+      <details><summary>É um curso em vídeo?<i></i></summary><div class="ab-faq__resp"><p>Não. É um <span class="nowrap">e-book</span> em PDF, com tutoriais ilustrados passo a passo.</p></div></details>
+      <details><summary>Como recebo o e-book?<i></i></summary><div class="ab-faq__resp"><p><span class="pend">O acesso chega no e-mail que você usar na compra, assim que o pagamento for confirmado.</span></p></div></details>
+      <details><summary>Posso ler no celular?<i></i></summary><div class="ab-faq__resp"><p>Sim. O PDF abre no celular, no tablet e no computador. Se preferir, dá para imprimir.</p></div></details>
+      <details><summary>Preciso desenhar todos os dias?<i></i></summary><div class="ab-faq__resp"><p>O <span class="nowrap">e-book</span> foi pensado para um desenho por dia, mas o arquivo é seu. Se a semana apertar, você retoma de onde parou.</p></div></details>
+      <details><summary>Serve para quem não é de arquitetura?<i></i></summary><div class="ab-faq__resp"><p>Os temas são de arquitetura: janelas, portas, fachadas, paisagens e mobiliários. Se é esse tipo de cena que você quer desenhar, o passo a passo serve do mesmo jeito.</p></div></details>
+      <details><summary>E se eu não gostar?<i></i></summary><div class="ab-faq__resp"><p><span class="pend">Você tem 7 dias depois da compra para pedir o reembolso.</span></p></div></details>
+    </div>
+    <div class="lacuna"><b>Falta: respostas que dependem do cadastro</b>Como o PDF é entregue na Greenn, formas de pagamento e o texto exato da garantia.</div>
+    <p class="faq-ajuda"><span>Ficou alguma dúvida?</span><a class="ab-btn ab-btn--fantasma" href="https://wa.me/5567996230759?text=Ol%C3%A1%2C%20tenho%20uma%20d%C3%BAvida%20sobre%20o%20e-book%2030%20Dias%20de%20Croquis" target="_blank" rel="noopener">Falar no WhatsApp</a></p>
+  </div>
+</section>
+
+<!-- 11. Fechamento -->
+<section class="fim ab-malha">
+  <div class="wrap">
+    <span class="ab-kicker">sua vez</span>
+    <h2 class="rv">Pega um lápis.<br> O primeiro croqui é <span class="nowrap">uma janela.</span></h2>
+    <p class="lead rv">30 tutoriais passo a passo, um por dia, com a arquiteta Ana Baronceli.</p>
+    <a class="ab-btn ab-btn--grande js-comprar" href="#oferta">Quero o e-book <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    <p class="ab-btn-nota"><span class="pend"><span data-preco>R$&nbsp;25</span> à vista</span><span class="pend">Garantia de 7 dias</span></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div>
+      <p class="rodape__nome">Ana Baronceli</p>
+      <p>Copyright © Ana Baronceli <span data-ano>2026</span> · Todos os direitos reservados</p>
+    </div>
+    <div class="rodape__sup">
+      <span>Suporte:</span>
+      <a href="https://wa.me/5567996230759?text=Ol%C3%A1" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="mailto:anabnegociosonline@gmail.com">anabnegociosonline@gmail.com</a>
+    </div>
+    <div class="lacuna"><b>Falta</b>Link da política de privacidade no rodapé (a página usa pixel e Analytics).</div>
+  </div>
+</footer>
+
+<div class="rascunho-aviso" role="status">Modo rascunho: o que falta aparece em laranja. Tire o ?rascunho do endereço para ver como a visitante vê.</div>
+
+<script>
+/* Preço e checkout: tudo sai do bloco EBOOK, no começo do arquivo */
+(function(){
+  var v = Number(EBOOK.preco) || 0;
+  var num = (v % 1 === 0) ? String(v) : v.toFixed(2).replace('.', ',');
+  document.querySelectorAll('[data-preco]').forEach(function(e){ e.textContent = 'R$\u00a0' + num });
+  document.querySelectorAll('[data-preco-num]').forEach(function(e){ e.textContent = num });
+  var link = (EBOOK.checkout || '').trim();
+  if(!link) return;
+  /* leva UTMs e demais parâmetros da URL para o checkout */
+  try{
+    var u = new URL(link), q = new URLSearchParams(location.search); q.delete('rascunho');
+    q.forEach(function(val, k){ if(!u.searchParams.has(k)) u.searchParams.set(k, val) });
+    link = u.toString();
+  }catch(e){}
+  document.querySelectorAll('.js-comprar').forEach(function(b){
+    b.href = link;
+    if(b.classList.contains('js-oferta')){
+      b.removeAttribute('aria-disabled'); b.removeAttribute('role');
+      b.textContent = b.getAttribute('data-aberto');
+    }
+  });
+  var a = document.getElementById('abre'); if(a) a.hidden = true;
+})();
+
+/* Blocos surgem ao rolar, uma vez só */
+(function(){
+  var els = document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('on')}); return; }
+  var io = new IntersectionObserver(function(ents){
+    ents.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('on'); io.unobserve(en.target); } });
+  }, {rootMargin:'0px 0px -8% 0px', threshold:.08});
+  els.forEach(function(e){ io.observe(e) });
+})();
+
+/* Frase que acende palavra por palavra conforme cruza a linha do meio da tela */
+(function(){
+  var p = document.getElementById('frase'); if(!p) return;
+  var palavras = p.textContent.trim().split(/\s+/);
+  p.setAttribute('aria-label', p.textContent.trim());
+  p.innerHTML = palavras.map(function(w){ return '<span class="p" aria-hidden="true">'+w+'</span>' }).join(' ');
+  var sp = p.querySelectorAll('.p'), n = sp.length, feito = 0, pedido = false;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){ sp.forEach(function(s){s.classList.add('on')}); return; }
+  function medir(){
+    pedido = false;
+    var r = p.getBoundingClientRect(), vh = innerHeight;
+    var ini = vh * .85, fim = vh * .35;
+    var prog = (ini - r.top) / (ini - fim + r.height * .5);
+    var ate = Math.max(feito, Math.min(n, Math.round(prog * n)));
+    for(var i = feito; i < ate; i++) sp[i].classList.add('on');
+    feito = ate;
+    if(feito >= n) removeEventListener('scroll', aoRolar);
+  }
+  function aoRolar(){ if(!pedido){ pedido = true; requestAnimationFrame(medir); } }
+  addEventListener('scroll', aoRolar, {passive:true});
+  medir();
+})();
+
+document.querySelectorAll('[data-ano]').forEach(function(e){ e.textContent = new Date().getFullYear() });
+</script>
+</body>
+</html>
