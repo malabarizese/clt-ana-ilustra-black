@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- PRIMEIRA VERSÃO (26/12/2026): escondida de buscadores até a oferta fechar. -->
+<meta name="robots" content="noindex">
+<title>Clube Sketchbook dos Sonhos · Ana Baronceli</title>
+<meta name="description" content="A assinatura da arquiteta Ana Baronceli: uma aula nova a cada 15 dias para encher o seu sketchbook. Plano semestral por R$ 497. Inscrições abrem em 18/01.">
+<meta name="theme-color" content="#faf8f3">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Clube Sketchbook dos Sonhos · Ana Baronceli">
+<meta property="og:description" content="Uma aula nova a cada 15 dias para encher o seu sketchbook. Inscrições abrem em 18/01.">
+<link rel="canonical" href="https://black.anabaronceli.com.br/clube/">
+<meta property="og:url" content="https://black.anabaronceli.com.br/clube/">
+<meta property="og:image" content="https://black.anabaronceli.com.br/clube/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Clube Sketchbook dos Sonhos, com um croqui da Ana Baronceli pintado com marcadores">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23faf8f3'/%3E%3Cg transform='rotate(45 32 32)'%3E%3Crect x='26' y='6' width='12' height='36' fill='%23c5f77e' stroke='%231c1c1a' stroke-width='2'/%3E%3Cpath d='M26 42h12l-6 14z' fill='%231c1c1a'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="design-system/fonts/manrope-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="design-system/tokens.css">
+<link rel="stylesheet" href="design-system/ana.css">
+<style>
+/* Página do Clube: só layout. Cores, tipo, espaço e componentes vêm do design system (tokens.css + ana.css). */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:var(--s10)}
+body{margin:0;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.nowrap{white-space:nowrap}
+.pular{position:absolute;left:-9999px;top:0;z-index:100;background:var(--lima);color:var(--lima-tinta);padding:var(--s2) var(--s3);border-radius:var(--raio-md)}
+.pular:focus{left:var(--s4);top:var(--s4)}
+.wrap{max-width:var(--ab-largura);margin:0 auto;padding:0 var(--s5)}
+.sec{padding:var(--s9) 0}
+.faixa{background:var(--papel-fundo)}
+.cab{display:grid;gap:var(--s3);max-width:680px;margin-bottom:var(--s7)}
+.cab h2{font-size:36px;line-height:40px}
+.cab .lead{color:var(--tinta-suave)}
+.centro{text-align:center;justify-items:center;margin-left:auto;margin-right:auto}
+
+/* Navegação: barra flutuante */
+.nav{position:fixed;z-index:50;top:var(--s3);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:var(--s4);width:max-content;max-width:calc(100% - var(--s6));padding:var(--s2) var(--s2) var(--s2) var(--s5);border:1px solid var(--linha);border-radius:var(--raio-pill);background:rgba(250,248,243,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.nav__marca{font-weight:700;font-size:16px;line-height:24px;letter-spacing:-0.02em;text-decoration:none;white-space:nowrap}
+.nav__clube{display:none;font-size:14px;line-height:20px;color:var(--tinta-suave);white-space:nowrap}
+.nav .ab-btn{font-size:14px;line-height:20px;padding:var(--s2) var(--s4)}
+
+/* Abertura */
+.hero{padding:var(--s11) 0 var(--s9)}
+.hero__grade{display:grid;gap:var(--s8);align-items:center}
+.hero__texto{display:grid;gap:var(--s4);justify-items:start;max-width:680px}
+.hero h1{font-size:36px;line-height:40px;max-width:680px}
+.hero h1 br{display:none}
+.hero .lead{color:var(--tinta-suave);max-width:560px}
+.hero__cta{margin-top:var(--s2)}
+.hero__prova{display:flex;gap:var(--s3);align-items:center;margin-top:var(--s2);padding-top:var(--s4);border-top:1px solid var(--linha);font-size:14px;line-height:20px;color:var(--tinta-suave);max-width:480px}
+.hero__prova img{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 20%;flex:none;border:1.5px solid var(--contorno)}
+.hero__prova b{color:var(--tinta);font-weight:600}
+.hero__visual{position:relative;max-width:420px;width:100%;margin:0 auto;padding-bottom:var(--s11)}
+.hero__visual .ab-polaroid figcaption{text-align:right;padding-right:var(--s2)}
+.hero__visual .ab-polaroid{width:78%;margin-left:auto}
+.hero__visual .ab-caderno{position:absolute;left:0;bottom:0;width:68%;padding-top:var(--s5);padding-bottom:var(--s5);transform:rotate(-2deg)}
+.hero__visual .ab-caderno h3{font-size:20px;line-height:28px}
+.hero__visual .ab-checks li{font-size:14px;line-height:20px;min-height:0;padding:var(--s1) 0;gap:var(--s2)}
+.hero__visual .ab-checks svg{width:20px;height:20px}
+
+/* Frase que acende */
+.frase{padding:var(--s10) 0}
+.frase p{font-size:36px;line-height:40px;font-weight:700;letter-spacing:-0.02em;max-width:680px;margin:0 auto;text-wrap:balance}
+.frase .p{opacity:.28;transition:opacity .5s var(--ab-ease)}
+.frase .p.on{opacity:1}
+.frase__ass{display:block;margin-top:var(--s5);max-width:680px;margin-left:auto;margin-right:auto;color:var(--tinta-suave)}
+
+/* Por que um clube */
+.porque{display:grid;gap:var(--s7);align-items:start}
+.porque__texto{display:grid;gap:var(--s4);max-width:640px}
+.porque__texto h2{font-size:36px;line-height:40px}
+.porque__texto p{color:var(--tinta-suave)}
+.porque .ab-caderno{max-width:480px;width:100%;transform:rotate(1deg)}
+
+/* Passos */
+.passos{display:grid;gap:var(--s6);list-style:none;margin:0;padding:0}
+.passos li{display:grid;gap:var(--s2);align-content:start;padding-top:var(--s4);border-top:1.5px solid var(--contorno)}
+.passos .n{font:400 48px/48px var(--font-hand);color:var(--lima-texto)}
+.passos h3{font-size:24px;line-height:32px}
+.passos p{color:var(--tinta-suave)}
+
+/* O que tem no clube */
+.tem{display:grid;gap:var(--s4)}
+.tem .ab-card__corpo{gap:var(--s3)}
+.tem svg{width:32px;height:32px;color:var(--lima-texto)}
+.foto-larga{margin-top:var(--s7);border-radius:var(--raio-xl);overflow:hidden;border:1px solid var(--linha);position:relative}
+.foto-larga img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.foto-larga figcaption{position:absolute;left:var(--s4);bottom:var(--s4);background:var(--folha);color:var(--folha-tinta);font:400 16px/24px var(--font-hand);padding:var(--s1) var(--s3);border-radius:var(--raio-sm);transform:rotate(-2deg)}
+
+/* Alunas */
+.alunas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s6) var(--s4);padding-top:var(--s3)}
+.alunas figcaption{font-size:12px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alunas .ab-polaroid{padding:var(--s2) var(--s1) var(--s3)}
+
+/* Planos */
+.planos{display:grid;gap:var(--s5);align-items:stretch}
+.plano{position:relative;background:var(--papel-alto);border:1px solid var(--linha);border-radius:var(--raio-xl);padding:var(--s6) var(--s5);display:flex;flex-direction:column;gap:var(--s4)}
+.plano--destaque{border:1.5px solid var(--contorno)}
+.plano h3{font-size:24px;line-height:32px}
+.plano__sub{color:var(--tinta-suave);margin-top:calc(var(--s2) * -1)}
+.plano .ab-preco{gap:var(--s2) var(--s4);padding:var(--s2) 0}
+.plano .ab-preco__num{font-size:72px}
+.plano .ab-preco__moeda{font-size:24px;line-height:32px;margin-top:var(--s2)}
+.plano__embreve{font-size:30px;line-height:36px;font-weight:700;letter-spacing:-0.02em;padding:var(--s4) 0 var(--s3)}
+.plano .ab-checks li{padding:var(--s1) 0;min-height:0}
+.plano .ab-btn{width:100%;white-space:normal;text-align:center;margin-top:auto}
+.plano__nota{font-size:14px;line-height:20px;color:var(--tinta-suave)}
+.abre{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s4);margin-bottom:var(--s6)}
+.abre p{color:var(--tinta-suave);max-width:520px}
+.abre[hidden]{display:none}
+.garantia{display:flex;gap:var(--s4);align-items:flex-start;margin-top:var(--s6);padding:var(--s5);border:1px solid var(--linha);border-radius:var(--raio-lg);background:var(--papel);max-width:800px}
+.garantia svg{flex:none;width:32px;height:32px;color:var(--lima-texto)}
+.garantia p{color:var(--tinta-suave)}
+.garantia b{color:var(--tinta);font-weight:600}
+.seguro{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s4);font-size:14px;line-height:20px;color:var(--tinta-suave)}
+.seguro svg{width:20px;height:20px}
+
+/* Quem ensina */
+.ana{display:grid;gap:var(--s7);align-items:center}
+.ana__foto{max-width:360px;width:100%;margin:0 auto}
+.ana__texto{display:grid;gap:var(--s4);max-width:640px}
+.ana__texto h2{font-size:36px;line-height:40px}
+.ana__texto p{color:var(--tinta-suave)}
+.ana__links{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s2)}
+
+/* FAQ e fechamento */
+.faq-ajuda{margin-top:var(--s6);display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s4);color:var(--tinta-suave)}
+.fim{padding:var(--s10) 0;text-align:center}
+.fim .wrap{display:grid;gap:var(--s4);justify-items:center}
+.fim h2{font-size:36px;line-height:40px;max-width:680px}
+.fim p{color:var(--tinta-suave);max-width:520px}
+.rodape{border-top:1px solid var(--linha);padding:var(--s7) 0;font-size:14px;line-height:20px;color:var(--tinta-suave)}
+.rodape .wrap{display:grid;gap:var(--s4)}
+.rodape__nome{font:400 20px/28px var(--font-hand);color:var(--tinta)}
+.rodape__sup{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4)}
+
+/* Surgir ao rolar (só com JS) */
+.js .rv{opacity:0;transform:translateY(var(--s6));transition:opacity .7s var(--ab-ease),transform .7s var(--ab-ease)}
+.js .rv.on{opacity:1;transform:none}
+
+/* Modo rascunho: abra a página com ?rascunho para ver o que falta */
+.lacuna{display:none}
+.rascunho .lacuna{display:block;margin-top:var(--s4);padding:var(--s3) var(--s4);border:2px dashed var(--terracota);border-radius:var(--raio-md);background:var(--papel-alto);color:var(--terracota-texto);font-size:14px;line-height:20px;max-width:640px;text-align:left}
+.rascunho .lacuna b{display:block;font-size:12px;line-height:16px;letter-spacing:.08em;text-transform:uppercase}
+.rascunho .pend{box-shadow:inset 0 -2px 0 var(--terracota)}
+.rascunho-aviso{display:none}
+.rascunho .rascunho-aviso{display:block;position:fixed;z-index:60;left:var(--s3);right:var(--s3);bottom:var(--s3);padding:var(--s2) var(--s4);border-radius:var(--raio-md);background:var(--tinta);color:var(--papel);font-size:14px;line-height:20px;text-align:center}
+
+@media (min-width:480px){
+  .nav__clube{display:inline}
+}
+@media (min-width:720px){
+  .passos{grid-template-columns:repeat(3,1fr)}
+  .tem{grid-template-columns:repeat(3,1fr)}
+  .alunas{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .alunas figcaption{font-size:14px;line-height:20px}
+  .alunas .ab-polaroid{padding:var(--s2) var(--s2) var(--s3)}
+  .planos{grid-template-columns:repeat(2,1fr)}
+  .foto-larga img{aspect-ratio:21/9}
+  .frase p{font-size:48px;line-height:48px}
+}
+@media (min-width:960px){
+  .sec{padding:var(--s10) 0}
+  .hero{padding:calc(var(--s11) + var(--s7)) 0 var(--s10)}
+  .hero__grade{grid-template-columns:1.15fr .85fr}
+  .hero h1{font-size:48px;line-height:48px}
+  .hero h1 br{display:inline}
+  .cab h2,.porque__texto h2,.ana__texto h2{font-size:48px;line-height:48px}
+  .fim h2{font-size:60px;line-height:60px}
+  .porque{grid-template-columns:1.1fr .9fr;gap:var(--s9)}
+  .ana{grid-template-columns:.8fr 1.2fr;gap:var(--s9)}
+  .frase{padding:var(--s11) 0}
+  .frase p{font-size:60px;line-height:60px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{transform:none;transition:opacity .3s}
+  .frase .p{transition:none}
+}
+</style>
+<meta name="p:domain_verify" content="4a7d545e2684c98b45a8b2964d389254"/>
+<!-- Rastreamento da Ana: os mesmos IDs da página da Ilustra Black -->
+<!-- Google tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y42FG24PFL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Y42FG24PFL');
+</script>
+<!-- Hotmart Launcher -->
+<script id="hotmart_launcher_script">
+(function(l,a,u,n,c,h,e,r){l['HotmartLauncherObject']=c;l[c]=l[c]||function(){
+(l[c].q=l[c].q||[]).push(arguments)},l[c].l=1*new Date();h=a.createElement(u),
+e=a.getElementsByTagName(u)[0];h.async=1;h.src=n;e.parentNode.insertBefore(h,e)
+})(window,document,'script','//launcher.hotmart.com/launcher.js','hot');
+hot('account','89df52d7-2f19-3b82-a763-77f307c7f19d');
+</script>
+<!-- Pinterest Tag -->
+<script>
+!function(e){if(!window.pintrk){window.pintrk = function () {
+window.pintrk.queue.push(Array.prototype.slice.call(arguments))};var
+  n=window.pintrk;n.queue=[],n.version="3.0";var
+  t=document.createElement("script");t.async=!0,t.src=e;var
+  r=document.getElementsByTagName("script")[0];
+  r.parentNode.insertBefore(t,r)}}("https://s.pinimg.com/ct/core.js");
+pintrk('load', '2613730600041');
+pintrk('page');
+pintrk('track', 'pagevisit');
+</script>
+<noscript><img height="1" width="1" style="display:none;" alt="" src="https://ct.pinterest.com/v3/?event=init&tid=2613730600041&noscript=1" /></noscript>
+<!-- end Pinterest Tag -->
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','914470052362036');
+fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'Clube Sketchbook dos Sonhos',content_category:'clube',value:497,currency:'BRL'});
+/* Clique em link de checkout da Hotmart: InitiateCheckout com o plano e o valor do botão */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href*="pay.hotmart.com"]'); if(!a) return;
+  var plano=a.getAttribute('data-plano')||'semestral';
+  var valor=parseFloat(a.getAttribute('data-valor'))||497;
+  var nome='Clube Sketchbook dos Sonhos, plano '+plano;
+  fbq('track','InitiateCheckout',{content_name:nome,content_category:'clube',value:valor,currency:'BRL'});
+  try{gtag('event','begin_checkout',{currency:'BRL',value:valor,items:[{item_name:nome}]})}catch(_){}
+  try{pintrk('track','addtocart',{value:valor,currency:'BRL'})}catch(_){}
+},true);
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=914470052362036&ev=PageView&noscript=1" alt=""></noscript>
+<!-- End Meta Pixel -->
+<script>document.documentElement.classList.add('js');if(/[?&]rascunho\b/.test(location.search))document.documentElement.classList.add('rascunho')</script>
+</head>
+<body class="ab">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<nav class="nav" aria-label="Principal">
+  <a class="nav__marca" href="#topo" aria-current="page">Ana Baronceli</a>
+  <span class="nav__clube">Clube Sketchbook dos Sonhos</span>
+  <a class="ab-btn" href="#planos">Entrar no Clube</a>
+</nav>
+
+<main id="conteudo">
+
+<!-- 1. Abertura -->
+<header class="hero ab-malha" id="topo">
+  <div class="wrap hero__grade">
+    <div class="hero__texto">
+      <span class="ab-kicker">clube sketchbook dos sonhos</span>
+      <h1><span class="pend">Encha seu <span class="ab-grifo ab-grifo--anima">sketchbook</span><br> com uma aula nova<br> a cada 15 dias</span></h1>
+      <p class="lead">A assinatura da arquiteta Ana Baronceli para quem quer desenhar com constância. A cada quinzena entra uma aula nova, e o seu caderno ganha mais uma página.</p>
+      <div class="hero__cta">
+        <a class="ab-btn ab-btn--grande" href="#planos">Quero entrar no Clube <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+        <p class="ab-btn-nota"><span>Inscrições abrem em 18/01</span><span>12 aulas por semestre</span><span class="pend">Garantia de 7 dias</span></p>
+      </div>
+      <p class="hero__prova"><img src="img/ana.jpg" alt="" width="96" height="96"><span><b>Com a Ana Baronceli,</b> arquiteta e artista que trabalha com ilustração desde 2018.</span></p>
+      <div class="lacuna"><b>Falta: a promessa</b>O título fala só do que já sabemos (aula quinzenal). Com a resposta da Ana sobre o que a aluna consegue fazer depois de 6 meses, ele passa a dizer o resultado.</div>
+    </div>
+    <div class="hero__visual">
+      <figure class="ab-polaroid ab-polaroid--dir ab-folha">
+        <span class="ab-fita"></span>
+        <img src="img/croqui-ana.jpg" alt="Croqui de uma sala de jantar pintado com marcadores, com os marcadores ao redor da folha" width="1000" height="1250" fetchpriority="high">
+        <figcaption>croqui da Ana</figcaption>
+      </figure>
+      <div class="ab-caderno ab-folha ab-folha--malha">
+        <h3>Um semestre de Clube</h3>
+        <ul class="ab-checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>1 aula nova a cada 15 dias</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>12 aulas no semestre</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Plano semestral ou anual</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 2. Frase que acende ao rolar -->
+<section class="frase faixa" aria-label="A ideia do Clube">
+  <div class="wrap">
+    <p id="frase">Não é falta de talento. É falta de caderno aberto. No Clube, você abre o seu a cada 15 dias.</p>
+    <span class="frase__ass ab-mao">Ana Baronceli</span>
+  </div>
+</section>
+
+<!-- 3. Problema e solução -->
+<section class="sec">
+  <div class="wrap porque">
+    <div class="porque__texto rv">
+      <span class="ab-kicker">por que um clube</span>
+      <h2>Desenho melhora com <span class="nowrap"><span class="ab-grifo">frequência</span>,</span> não com maratona</h2>
+      <p class="lead">Você compra o sketchbook, faz duas páginas animada e ele volta para a gaveta. Não falta vontade. Falta um motivo para abrir o caderno de novo.</p>
+      <p>O Clube é esse motivo. Uma aula nova da Ana a cada 15 dias, num ritmo que cabe entre a faculdade, o escritório e o resto da vida. Dá tempo de assistir, desenhar e voltar na quinzena seguinte.</p>
+    </div>
+    <div class="ab-caderno ab-folha ab-folha--malha rv">
+      <h3>É para você se</h3>
+      <ul class="ab-checks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Tem um sketchbook bonito e quase vazio</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Faz um curso, se empolga e para de desenhar logo depois</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Quer desenhar, mas nunca sabe o que desenhar hoje</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Evolui mais quando alguém puxa o ritmo</li>
+      </ul>
+      <p class="ab-caderno__pe">marcou um? continua aqui</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Como funciona -->
+<section class="sec faixa">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="ab-kicker">como funciona</span>
+      <h2>Três passos, de 15 em 15 dias</h2>
+    </div>
+    <ol class="passos">
+      <li class="rv"><span class="n" aria-hidden="true">1</span><h3>Assine</h3><p>Escolha o plano semestral ou o anual. O acesso chega no e-mail da compra, pela Hotmart.</p></li>
+      <li class="rv"><span class="n" aria-hidden="true">2</span><h3>Receba a aula</h3><p>A cada 15 dias entra uma aula nova da Ana. São 12 no semestre.</p></li>
+      <li class="rv"><span class="n" aria-hidden="true">3</span><h3>Desenhe</h3><p>Abra o sketchbook, acompanhe a aula e feche a quinzena com uma página a mais.</p></li>
+    </ol>
+    <div class="lacuna"><b>Falta: formato da aula</b>Gravada ou ao vivo, duração, e se a página do caderno sai mesmo de cada aula. O passo 3 assume que sim.</div>
+  </div>
+</section>
+
+<!-- 5. O que tem no Clube -->
+<section class="sec">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="ab-kicker">o que tem no clube</span>
+      <h2>Um motivo para desenhar <span class="ab-grifo">toda quinzena</span></h2>
+    </div>
+    <div class="tem">
+      <article class="ab-card rv"><div class="ab-card__corpo">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="22" height="20" rx="3"/><path d="M5 13h22M11 4v6M21 4v6M11 19h4M11 23h8"/></svg>
+        <h3>12 aulas por semestre</h3>
+        <p>Uma aula nova a cada 15 dias. Você nunca fica sem saber o que desenhar.</p>
+      </div></article>
+      <article class="ab-card rv"><div class="ab-card__corpo">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M16 9v7l5 3"/></svg>
+        <h3>Ritmo que cabe na rotina</h3>
+        <p>Quinzenal de propósito. Dá tempo de assistir, desenhar e ainda sentir saudade do caderno.</p>
+      </div></article>
+      <article class="ab-card rv"><div class="ab-card__corpo">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 26l3-9L21 5l6 6-12 12-9 3zM18 8l6 6"/></svg>
+        <h3>Aulas com a Ana</h3>
+        <p>Arquiteta e artista, ela ensina o processo que usa no dia a dia com croquis e perspectivas.</p>
+      </div></article>
+    </div>
+    <div class="lacuna"><b>Falta: o que mais entra</b>Grupo ou comunidade, correção dos desenhos, acesso às aulas antigas, temas das primeiras aulas e bônus de primeira turma. Cada resposta vira um card aqui, e os temas viram uma lista das 12 aulas.</div>
+    <figure class="foto-larga rv">
+      <img src="img/traco.jpg" alt="Mão desenhando a lápis o croqui de uma fachada em perspectiva" loading="lazy" width="900" height="675">
+      <figcaption>uma página por vez</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 6. Prova -->
+<section class="sec faixa">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="ab-kicker">desenhos de alunas</span>
+      <h2>Gente que desenha com a Ana</h2>
+      <p class="lead">Estes desenhos são de alunas dos cursos dela. O Clube abre agora, então os primeiros sketchbooks do Clube ainda vão ser preenchidos. O seu pode ser um deles.</p>
+    </div>
+    <div class="alunas">
+      <figure class="ab-polaroid ab-folha rv"><span class="ab-fita"></span><img src="img/aluna-1.jpg" alt="Croqui de sala pintado com marcadores, post de @sketchsssss" loading="lazy" width="700" height="942"><figcaption>@sketchsssss</figcaption></figure>
+      <figure class="ab-polaroid ab-polaroid--dir ab-folha rv"><span class="ab-fita"></span><img src="img/aluna-2.jpg" alt="Sketchbook com croqui de cozinha pintado com marcadores, post de @estudiommarq" loading="lazy" width="700" height="952"><figcaption>@estudiommarq</figcaption></figure>
+      <figure class="ab-polaroid ab-folha rv"><span class="ab-fita"></span><img src="img/aluna-3.jpg" alt="Croqui de casa com jardim pintado com marcadores, post de @camilarodrigues_arq" loading="lazy" width="700" height="695"><figcaption>@camilarodrigues_arq</figcaption></figure>
+      <figure class="ab-polaroid ab-polaroid--dir ab-folha rv"><span class="ab-fita"></span><img src="img/aluna-4.jpg" alt="Croqui de prédio pintado com marcadores, post de @isaoliveira.arq" loading="lazy" width="700" height="969"><figcaption>@isaoliveira.arq</figcaption></figure>
+    </div>
+    <div class="lacuna"><b>Falta: prova do Clube</b>Estas fotos são as da página da Black. Quando houver páginas de sketchbook das assinantes ou depoimentos, entram aqui.</div>
+  </div>
+</section>
+
+<!-- 7. Planos -->
+<section class="sec" id="planos">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="ab-kicker ab-kicker--terracota">os planos</span>
+      <h2>Dois jeitos de <span class="ab-grifo">entrar</span></h2>
+    </div>
+    <div class="abre rv" id="abre">
+      <span class="ab-selo">Abre em 18/01</span>
+      <p>As inscrições do Clube ainda não estão abertas. Os botões abaixo começam a funcionar no dia 18 de janeiro.</p>
+    </div>
+    <div class="planos">
+      <article class="plano plano--destaque rv">
+        <h3>Plano semestral</h3>
+        <p class="plano__sub">6 meses de Clube, 12 aulas</p>
+        <div class="ab-preco">
+          <span class="ab-preco__valor"><span class="ab-preco__moeda">R$</span><span class="ab-preco__num">497</span></span>
+          <span class="ab-preco__lado"><span class="ab-preco__de">por semestre</span><span class="ab-preco__parcela">equivale a <span class="nowrap">R$ 82,83</span> por mês</span></span>
+        </div>
+        <ul class="ab-checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>1 aula nova a cada 15 dias</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>12 aulas no semestre</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span class="pend">Garantia de 7 dias</span></li>
+        </ul>
+        <a class="ab-btn ab-btn--grande js-plano" data-plano="semestral" data-valor="497" data-aberto="Quero o plano semestral" aria-disabled="true" role="link">Abre em 18/01</a>
+        <div class="lacuna"><b>Falta</b>Link do checkout da Hotmart, e saber se o semestral pode ser parcelado.</div>
+      </article>
+      <article class="plano rv">
+        <h3>Plano anual</h3>
+        <p class="plano__sub">12 meses de Clube, 24 aulas</p>
+        <p class="plano__embreve" id="preco-anual">Valor na abertura</p>
+        <ul class="ab-checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Tudo do plano semestral</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Um ano inteiro de aulas quinzenais</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span class="pend">Sai mais em conta que dois semestres</span></li>
+        </ul>
+        <a class="ab-btn ab-btn--grande js-plano" data-plano="anual" data-valor="" data-aberto="Quero o plano anual" aria-disabled="true" role="link">Abre em 18/01</a>
+        <div class="lacuna"><b>Falta</b>Preço do anual e link do checkout. A linha "sai mais em conta" assume que o anual custa menos que 2 × R$ 497.</div>
+      </article>
+    </div>
+    <div class="garantia rv">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4l10 4v7c0 6-4 10-10 13C10 25 6 21 6 15V8l10-4z"/><path d="M11 16l4 4 6-7"/></svg>
+      <p><b>Garantia de 7 dias.</b> <span class="pend">Se o Clube não for para você, peça o reembolso direto na Hotmart em até 7 dias depois da compra.</span></p>
+    </div>
+    <p class="seguro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Pagamento seguro pela Hotmart</p>
+    <div class="lacuna"><b>Falta: condições</b>Garantia confirmada pela Ana (7 dias é o mínimo da Hotmart), bônus de primeira turma, se as inscrições fecham depois do lançamento e como fica a renovação.</div>
+  </div>
+</section>
+
+<!-- 8. Quem ensina -->
+<section class="sec faixa">
+  <div class="wrap ana">
+    <figure class="ab-polaroid ab-folha ana__foto rv">
+      <span class="ab-fita"></span>
+      <img src="img/ana.jpg" alt="Ana Baronceli segurando um pote de lápis de cor" loading="lazy" width="800" height="1000">
+      <figcaption>Ana Baronceli</figcaption>
+    </figure>
+    <div class="ana__texto rv">
+      <span class="ab-kicker">quem ensina</span>
+      <h2>Ana Baronceli</h2>
+      <p class="lead">Arquiteta e artista, apaixonada por desenho desde sempre.</p>
+      <p>Trabalha profissionalmente com ilustração desde 2018, com workshops, cursos e atendimento a clientes nacionais e internacionais.</p>
+      <p>No dia a dia, faz perspectivas humanizadas, plantas humanizadas e sketches conceituais que conectam projetos e clientes de forma sensível e artística. É esse processo que ela leva para as aulas.</p>
+      <div class="ana__links">
+        <a class="ab-btn ab-btn--fantasma" href="https://www.instagram.com/anabaronceli_arq/" target="_blank" rel="noopener">@anabaronceli_arq</a>
+        <a class="ab-btn ab-btn--fantasma" href="https://anabaronceli.com.br/portfolio" target="_blank" rel="noopener">Portfólio da Ana</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Dúvidas -->
+<section class="sec">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="ab-kicker">dúvidas frequentes</span>
+      <h2>Antes de você perguntar</h2>
+    </div>
+    <div class="ab-faq">
+      <details><summary>O que é o Clube Sketchbook dos Sonhos?<i></i></summary><div class="ab-faq__resp"><p>É a assinatura da Ana Baronceli para quem quer desenhar com constância. A cada 15 dias entra uma aula nova, 12 por semestre.</p></div></details>
+      <details><summary>Como funciona a assinatura?<i></i></summary><div class="ab-faq__resp"><p>Você escolhe o plano semestral ou o anual. O semestral custa <span class="nowrap">R$ 497</span> e vale por 6 meses. O valor do anual sai na abertura das inscrições.</p></div></details>
+      <details><summary>Quando abrem as inscrições?<i></i></summary><div class="ab-faq__resp"><p>No dia 18 de janeiro. Até lá, os botões desta página ficam desligados.</p></div></details>
+      <details><summary>Como recebo o acesso?<i></i></summary><div class="ab-faq__resp"><p>Pela Hotmart. Depois da compra, os dados de acesso chegam no e-mail que você usou no pagamento.</p></div></details>
+      <details><summary>Funciona no celular?<i></i></summary><div class="ab-faq__resp"><p>Sim. A área de membros da Hotmart abre no navegador e no aplicativo.</p></div></details>
+      <details><summary>E se eu não gostar?<i></i></summary><div class="ab-faq__resp"><p><span class="pend">Você tem 7 dias para pedir o reembolso direto na Hotmart.</span></p></div></details>
+    </div>
+    <div class="lacuna"><b>Falta: respostas que dependem da Ana</b>Preciso saber desenhar? Que material eu preciso? As aulas são gravadas ou ao vivo? Vejo as aulas antigas? Perco o acesso se não renovar? Posso parcelar?</div>
+    <p class="faq-ajuda"><span>Ficou alguma dúvida?</span><a class="ab-btn ab-btn--fantasma" href="https://wa.me/5567996230759?text=Ol%C3%A1%2C%20tenho%20uma%20d%C3%BAvida%20sobre%20o%20Clube%20Sketchbook%20dos%20Sonhos" target="_blank" rel="noopener">Falar no WhatsApp</a></p>
+  </div>
+</section>
+
+<!-- 10. Fechamento -->
+<section class="fim ab-malha">
+  <div class="wrap">
+    <span class="ab-kicker">sua vez</span>
+    <h2 class="rv">Abre o sketchbook. A Ana puxa o ritmo.</h2>
+    <p class="lead rv">Uma aula nova a cada 15 dias, 12 por semestre. Plano semestral por <span class="nowrap">R$ 497</span>.</p>
+    <a class="ab-btn ab-btn--grande" href="#planos">Quero entrar no Clube <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    <p class="ab-btn-nota"><span>Inscrições abrem em 18/01</span></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div>
+      <p class="rodape__nome">Ana Baronceli</p>
+      <p>Copyright © Ana Baronceli <span data-ano>2026</span> · Todos os direitos reservados</p>
+    </div>
+    <div class="rodape__sup">
+      <span>Suporte:</span>
+      <a href="https://wa.me/5567996230759?text=Ol%C3%A1" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="mailto:anabnegociosonline@gmail.com">anabnegociosonline@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+<div class="rascunho-aviso" role="status">Modo rascunho: o que falta aparece em laranja. Tire o ?rascunho do endereço para ver como a visitante vê.</div>
+
+<script>
+/* ===== Configuração da abertura =====
+   Para abrir o carrinho: cole os links de checkout da Hotmart e, se quiser, o preço do anual.
+   Com o link preenchido, o botão do plano liga sozinho e o aviso "Abre em 18/01" some. */
+var CLUBE = {
+  checkout: { semestral: '', anual: '' },   // ex.: 'https://pay.hotmart.com/XXXXXXXX?off=xxxxxxxx&checkoutMode=10'
+  precoAnual: null                          // ex.: 897
+};
+(function(){
+  var abertos = 0;
+  document.querySelectorAll('.js-plano').forEach(function(b){
+    var plano = b.getAttribute('data-plano'), link = CLUBE.checkout[plano];
+    if(plano === 'anual' && CLUBE.precoAnual){
+      b.setAttribute('data-valor', CLUBE.precoAnual);
+      var p = document.getElementById('preco-anual');
+      if(p) p.textContent = 'R$ ' + String(CLUBE.precoAnual).replace('.', ',');
+    }
+    if(!link) return;
+    b.href = link; b.removeAttribute('aria-disabled'); b.removeAttribute('role');
+    b.textContent = b.getAttribute('data-aberto'); abertos++;
+  });
+  if(abertos){ var a = document.getElementById('abre'); if(a) a.hidden = true; }
+})();
+
+/* Blocos surgem ao rolar, uma vez só */
+(function(){
+  var els = document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('on')}); return; }
+  var io = new IntersectionObserver(function(ents){
+    ents.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('on'); io.unobserve(en.target); } });
+  }, {rootMargin:'0px 0px -8% 0px', threshold:.08});
+  els.forEach(function(e){ io.observe(e) });
+})();
+
+/* Frase que acende palavra por palavra conforme cruza a linha do meio da tela */
+(function(){
+  var p = document.getElementById('frase'); if(!p) return;
+  var palavras = p.textContent.trim().split(/\s+/);
+  p.setAttribute('aria-label', p.textContent.trim());
+  p.innerHTML = palavras.map(function(w){ return '<span class="p" aria-hidden="true">'+w+'</span>' }).join(' ');
+  var sp = p.querySelectorAll('.p'), n = sp.length, feito = 0, pedido = false;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){ sp.forEach(function(s){s.classList.add('on')}); return; }
+  function medir(){
+    pedido = false;
+    var r = p.getBoundingClientRect(), vh = innerHeight;
+    var ini = vh * .85, fim = vh * .35;               /* começa a acender perto do pé da tela, termina acima do meio */
+    var prog = (ini - r.top) / (ini - fim + r.height * .5);
+    var ate = Math.max(feito, Math.min(n, Math.round(prog * n)));
+    for(var i = feito; i < ate; i++) sp[i].classList.add('on');
+    feito = ate;
+    if(feito >= n) removeEventListener('scroll', aoRolar);
+  }
+  function aoRolar(){ if(!pedido){ pedido = true; requestAnimationFrame(medir); } }
+  addEventListener('scroll', aoRolar, {passive:true});
+  medir();
+})();
+
+document.querySelectorAll('[data-ano]').forEach(function(e){ e.textContent = new Date().getFullYear() });
+</script>
+<script>
+/* Repassa UTMs e demais parâmetros da URL para os links de checkout da Hotmart */
+(function(){
+  var q=new URLSearchParams(location.search); q.delete('rascunho'); if(!q.toString()) return;
+  document.querySelectorAll('a[href*="pay.hotmart.com"]').forEach(function(a){
+    try{var u=new URL(a.href);
+      q.forEach(function(v,k){ if(!u.searchParams.has(k)) u.searchParams.set(k,v); });
+      if(!u.searchParams.has('src') && q.get('utm_source')) u.searchParams.set('src', q.get('utm_source'));
+      if(!u.searchParams.has('sck') && q.get('utm_content')) u.searchParams.set('sck', q.get('utm_content').slice(0,60));
+      a.href=u.toString();
+    }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
