@@ -3,7 +3,7 @@
 @font-face{font-family:"Manrope";src:url("fonts/manrope-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:"Manrope";src:url("fonts/manrope-latin-600-normal.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
 @font-face{font-family:"Manrope";src:url("fonts/manrope-latin-700-normal.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:"Architects Daughter";src:url("fonts/architects-daughter-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Covered By Your Grace";src:url("fonts/covered-by-your-grace-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;size-adjust:136%}
 @font-face{font-family:"Cormorant Garamond";src:url("fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:"Cormorant Garamond";src:url("fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
 @font-face{font-family:"Cormorant Garamond";src:url("fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2");font-weight:500;font-style:italic;font-display:swap}
@@ -104,7 +104,7 @@
   --raio-xl: 16px;
   --raio-pill: 999px;
   --font-sans: "Manrope", system-ui, sans-serif;
-  --font-hand: "Architects Daughter", "Manrope", system-ui, sans-serif;
+  --font-hand: "Covered By Your Grace", "Manrope", system-ui, sans-serif;
   --font-serif: "Cormorant Garamond", Georgia, serif;
 }
 .display { font-family: var(--font-sans); font-size: 72px; line-height: 72px; font-weight: 700; letter-spacing: -0.02em; }
