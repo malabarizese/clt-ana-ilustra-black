@@ -150,7 +150,7 @@ a{color:inherit}
 .leva svg{width:32px;height:32px;color:var(--lima-texto)}
 
 /* Por dentro: páginas em fila, com rolagem lateral no celular */
-.paginas{display:flex;gap:var(--s5);overflow-x:auto;scroll-snap-type:x mandatory;padding:var(--s3) var(--s5) var(--s6);margin:0 calc(var(--s5) * -1);scrollbar-width:thin}
+.paginas{display:flex;gap:var(--s5);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:var(--s3) var(--s5) var(--s6);margin:0 calc(var(--s5) * -1);scrollbar-width:thin}
 .paginas figure{flex:0 0 72%;max-width:320px;scroll-snap-align:center;display:grid;gap:var(--s3)}
 .paginas figcaption{font:400 16px/24px var(--font-hand);color:var(--tinta-suave);text-align:center}
 .paginas__dica{font-size:14px;line-height:20px;color:var(--tinta-suave);margin-top:var(--s2)}
@@ -326,7 +326,7 @@ document.addEventListener('click',function(e){
   <div class="wrap hero__grade">
     <div class="hero__texto">
       <span class="ab-kicker">e-book 30 dias de croquis</span>
-      <h1>Solte o traço em <span class="ab-grifo ab-grifo--anima">30 dias</span>,<br> com um croqui por dia</h1>
+      <h1>Solte o traço em <span style="white-space:nowrap"><span class="ab-grifo ab-grifo--anima">30 dias</span>,</span><br> com um croqui por dia</h1>
       <p class="lead">O <span class="nowrap">e-book</span> da arquiteta Ana Baronceli para estudantes e profissionais de arquitetura e design. São 30 tutoriais passo a passo, e você só precisa de um lápis e de uma folha.</p>
       <div class="hero__cta">
         <a class="ab-btn ab-btn--grande ab-btn--nanquim js-comprar" href="#oferta">Quero o e-book <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
