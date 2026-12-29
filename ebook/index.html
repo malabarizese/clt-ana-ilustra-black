@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Versão 2 (29/12/2026): capa nova "Os 30 desenhos", escolhida pela Ana. Escondida de buscadores até o e-book novo e o checkout estarem prontos. -->
+<!-- Versão 2.1 (29/12/2026): capa "Os 30 desenhos", fachadas inteiras no mapa e sem desenhos de outros cursos, a pedido da Ana. Escondida de buscadores até o e-book novo e o checkout estarem prontos. -->
 <meta name="robots" content="noindex">
 <title>E-book 30 Dias de Croquis · Ana Baronceli</title>
 <meta name="description" content="O e-book da arquiteta Ana Baronceli: 30 tutoriais passo a passo de janelas, portas, fachadas, paisagens e mobiliários. Um croqui por dia, só com lápis e papel.">
@@ -143,6 +143,12 @@ a{color:inherit}
 .mapa__d li{position:relative;background:#fff;transition:background-color .4s var(--ab-ease)}
 .mapa__d img{width:100%;mix-blend-mode:multiply}
 .mapa__d b{position:absolute;z-index:1;left:0;top:0;min-width:28px;padding:2px 6px 0;text-align:center;font:400 18px/24px var(--font-hand);background:#fff;color:var(--tinta);transition:background-color .4s var(--ab-ease)}
+/* Fachadas e paisagens inteiras: na linha, cada célula tem a largura do próprio desenho (--a = largura/altura) e todas ficam com a mesma altura */
+.mapa__d--cenas{display:flex;flex-wrap:wrap}
+.mapa__d--cenas li{flex:var(--a) 1 calc(var(--a) * var(--base));min-width:0}
+.mapa__d--cenas img{height:100%;object-fit:contain}
+.mapa__d--fachadas{--base:39%} /* 2 por linha no celular, 3 no computador */
+.mapa__d--paisagens{--base:31%} /* 3 por linha no celular, 6 no computador */
 .mapa__d .hoje,.mapa__d .hoje b{background:var(--terracota)}
 @media (hover:hover){.mapa__d li:hover,.mapa__d li:hover b{background:var(--terracota)}}
 .leva{display:grid;gap:var(--s4);margin-top:var(--s7)}
@@ -156,11 +162,6 @@ a{color:inherit}
 .paginas__dica{font-size:14px;line-height:20px;color:var(--tinta-suave);margin-top:var(--s2)}
 
 .paginas__capa{width:100%;aspect-ratio:210/297;object-fit:cover;border:1px solid var(--linha);box-shadow:var(--sombra-folha)}
-
-/* Alunas */
-.alunas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s6) var(--s4);padding-top:var(--s3)}
-.alunas figcaption{font-size:12px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.alunas .ab-polaroid{padding:var(--s2) var(--s1) var(--s3)}
 
 /* Oferta */
 .oferta{display:grid;gap:var(--s7);align-items:center}
@@ -225,9 +226,8 @@ a{color:inherit}
   .leva{grid-template-columns:repeat(3,1fr)}
   .mapa>li{grid-template-columns:232px 1fr}
   .mapa__d{grid-template-columns:repeat(6,1fr)}
-  .alunas{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .alunas figcaption{font-size:14px;line-height:20px}
-  .alunas .ab-polaroid{padding:var(--s2) var(--s2) var(--s3)}
+  .mapa__d--fachadas{--base:28%}
+  .mapa__d--paisagens{--base:17%}
   .frase p{font-size:48px;line-height:48px}
   .oferta{grid-template-columns:.8fr 1.2fr}
   .oferta__livro{max-width:none}
@@ -332,7 +332,7 @@ document.addEventListener('click',function(e){
         <a class="ab-btn ab-btn--grande ab-btn--nanquim js-comprar" href="#oferta">Quero o e-book <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
         <p class="ab-btn-nota"><span class="pend"><span data-preco>R$&nbsp;25</span> à vista</span><span>PDF para celular, tablet ou impressão</span><span class="pend">Garantia de 7 dias</span></p>
       </div>
-      <p class="hero__prova"><img src="img/ana.jpg" alt="" width="96" height="96"><span><b>Mais de 3.000 alunos</b> já aprenderam a desenhar com a Ana. A maioria chegou sem experiência nenhuma.</span></p>
+      <p class="hero__prova"><img src="img/ana.jpg" alt="" width="96" height="96"><span><b>Mais de 3.000 alunos</b> já aprenderam a desenhar nos cursos e workshops da Ana. A maioria chegou sem experiência nenhuma.</span></p>
     </div>
     <div class="hero__visual">
       <img class="hero__livro" src="img/livro.webp" alt="O e-book 30 Dias de Croquis mostrado como livro: na capa, os 30 desenhos da Ana em volta do título" width="920" height="1042" fetchpriority="high">
@@ -427,22 +427,22 @@ document.addEventListener('click',function(e){
           <li><b aria-hidden="true">12</b><img src="img/dias/12.webp" alt="Dia 12: porta" loading="lazy" width="360" height="436"></li>
         </ul></li>
       <li><div class="mapa__n"><h3>Fachadas</h3><span class="ab-rotulo">dias 13 a 18</span><p>As mesmas proporções, agora em cenas inteiras.</p></div>
-        <ul class="mapa__d">
-          <li><b aria-hidden="true">13</b><img src="img/dias/13.webp" alt="Dia 13: fachada" loading="lazy" width="360" height="436"></li>
-          <li><b aria-hidden="true">14</b><img src="img/dias/14.webp" alt="Dia 14: fachada" loading="lazy" width="360" height="436"></li>
-          <li><b aria-hidden="true">15</b><img src="img/dias/15.webp" alt="Dia 15: fachada" loading="lazy" width="360" height="436"></li>
-          <li><b aria-hidden="true">16</b><img src="img/dias/16.webp" alt="Dia 16: fachada" loading="lazy" width="360" height="436"></li>
-          <li><b aria-hidden="true">17</b><img src="img/dias/17.webp" alt="Dia 17: fachada" loading="lazy" width="360" height="436"></li>
-          <li><b aria-hidden="true">18</b><img src="img/dias/18.webp" alt="Dia 18: fachada" loading="lazy" width="360" height="436"></li>
+        <ul class="mapa__d mapa__d--cenas mapa__d--fachadas">
+          <li style="--a:0.736"><b aria-hidden="true">13</b><img src="img/dias/13.webp" alt="Dia 13: fachada com porta em arco e lampiões" loading="lazy" width="412" height="560"></li>
+          <li style="--a:1.438"><b aria-hidden="true">14</b><img src="img/dias/14.webp" alt="Dia 14: loja de esquina com vitrine" loading="lazy" width="805" height="560"></li>
+          <li style="--a:0.891"><b aria-hidden="true">15</b><img src="img/dias/15.webp" alt="Dia 15: casa de três andares com mansarda" loading="lazy" width="499" height="560"></li>
+          <li style="--a:1.038"><b aria-hidden="true">16</b><img src="img/dias/16.webp" alt="Dia 16: fachada com porta de vidro sob um arco" loading="lazy" width="581" height="560"></li>
+          <li style="--a:1.514"><b aria-hidden="true">17</b><img src="img/dias/17.webp" alt="Dia 17: confeitaria com três arcos" loading="lazy" width="848" height="560"></li>
+          <li style="--a:0.789"><b aria-hidden="true">18</b><img src="img/dias/18.webp" alt="Dia 18: prédio de três andares com toldo" loading="lazy" width="442" height="560"></li>
         </ul></li>
       <li><div class="mapa__n"><h3>Paisagens</h3><span class="ab-rotulo">dias 19 a 24</span><p>Enquadramento e profundidade.</p></div>
-        <ul class="mapa__d">
-          <li><b aria-hidden="true">19</b><img src="img/dias/19.webp" alt="Dia 19: paisagem" loading="lazy" width="360" height="436"></li>
-          <li><b aria-hidden="true">20</b><img src="img/dias/20.webp" alt="Dia 20: paisagem" loading="lazy" width="360" height="436"></li>
-          <li><b aria-hidden="true">21</b><img src="img/dias/21.webp" alt="Dia 21: paisagem" loading="lazy" width="360" height="436"></li>
-          <li><b aria-hidden="true">22</b><img src="img/dias/22.webp" alt="Dia 22: paisagem" loading="lazy" width="360" height="436"></li>
-          <li><b aria-hidden="true">23</b><img src="img/dias/23.webp" alt="Dia 23: paisagem" loading="lazy" width="360" height="436"></li>
-          <li><b aria-hidden="true">24</b><img src="img/dias/24.webp" alt="Dia 24: paisagem" loading="lazy" width="360" height="436"></li>
+        <ul class="mapa__d mapa__d--cenas mapa__d--paisagens">
+          <li style="--a:1.332"><b aria-hidden="true">19</b><img src="img/dias/19.webp" alt="Dia 19: ponte com igreja e colinas" loading="lazy" width="746" height="560"></li>
+          <li style="--a:0.730"><b aria-hidden="true">20</b><img src="img/dias/20.webp" alt="Dia 20: bonde numa rua estreita" loading="lazy" width="409" height="560"></li>
+          <li style="--a:0.848"><b aria-hidden="true">21</b><img src="img/dias/21.webp" alt="Dia 21: casa de madeira nas montanhas" loading="lazy" width="475" height="560"></li>
+          <li style="--a:0.855"><b aria-hidden="true">22</b><img src="img/dias/22.webp" alt="Dia 22: canal com ponte e torre" loading="lazy" width="479" height="560"></li>
+          <li style="--a:0.887"><b aria-hidden="true">23</b><img src="img/dias/23.webp" alt="Dia 23: casa à beira de um lago" loading="lazy" width="497" height="560"></li>
+          <li style="--a:0.891"><b aria-hidden="true">24</b><img src="img/dias/24.webp" alt="Dia 24: farol" loading="lazy" width="499" height="560"></li>
         </ul></li>
       <li><div class="mapa__n"><h3>Mobiliários</h3><span class="ab-rotulo">dias 25 a 30</span><p>Perspectiva, transformando cubos em objetos.</p></div>
         <ul class="mapa__d">
@@ -530,29 +530,12 @@ document.addEventListener('click',function(e){
     </div>
     <p class="paginas__dica">Arraste para o lado para ver mais páginas.</p>
     <div class="lacuna"><b>Falta: páginas dos tutoriais</b>Os 30 desenhos finais já aparecem no mapa dos dias. Aqui podem entrar duas ou três páginas inteiras de tutorial, quando tivermos os arquivos em alta. Lembrete: esta página só recebe anúncio quando o PDF com a capa nova estiver no checkout.</div>
+    <div class="lacuna"><b>Falta: desenhos de quem comprou o <span class="nowrap">e-book</span></b>Os desenhos de alunas de outros cursos saíram em 29/12, a pedido da Ana. A seção volta aqui quando ela tiver desenhos de quem fez os 30 dias.</div>
   </div>
 </section>
 
-<!-- 7. Prova -->
-<section class="sec">
-  <div class="wrap">
-    <div class="cab rv">
-      <span class="ab-kicker">quem já desenha com a ana</span>
-      <h2>Mais de 3.000 alunos, a maioria começando do zero</h2>
-      <p class="lead">Estes desenhos são de alunas dos cursos dela, já com cor e marcador. O <span class="nowrap">e-book</span> é o passo anterior: traço, proporção e sombra a lápis.</p>
-    </div>
-    <div class="alunas">
-      <figure class="ab-polaroid ab-folha rv"><span class="ab-fita"></span><img src="img/aluna-1.jpg" alt="Croqui de sala pintado com marcadores, post de @sketchsssss" loading="lazy" width="700" height="942"><figcaption>@sketchsssss</figcaption></figure>
-      <figure class="ab-polaroid ab-polaroid--dir ab-folha rv"><span class="ab-fita"></span><img src="img/aluna-2.jpg" alt="Sketchbook com croqui de cozinha pintado com marcadores, post de @estudiommarq" loading="lazy" width="700" height="952"><figcaption>@estudiommarq</figcaption></figure>
-      <figure class="ab-polaroid ab-folha rv"><span class="ab-fita"></span><img src="img/aluna-3.jpg" alt="Croqui de casa com jardim pintado com marcadores, post de @camilarodrigues_arq" loading="lazy" width="700" height="695"><figcaption>@camilarodrigues_arq</figcaption></figure>
-      <figure class="ab-polaroid ab-polaroid--dir ab-folha rv"><span class="ab-fita"></span><img src="img/aluna-4.jpg" alt="Croqui de prédio pintado com marcadores, post de @isaoliveira.arq" loading="lazy" width="700" height="969"><figcaption>@isaoliveira.arq</figcaption></figure>
-    </div>
-    <div class="lacuna"><b>Falta: prova do <span class="nowrap">e-book</span></b>Estas fotos são as da página da Black, de alunas dos cursos. O ideal aqui são desenhos a lápis de quem fez os 30 dias e um ou dois depoimentos. Confirmar com a Ana se o número de 3.000 alunos (está no texto do <span class="nowrap">e-book</span>) continua atual.</div>
-  </div>
-</section>
-
-<!-- 8. Oferta -->
-<section class="sec faixa cor-oferta" id="oferta">
+<!-- 7. Oferta -->
+<section class="sec cor-oferta" id="oferta">
   <div class="wrap">
     <div class="cab rv">
       <span class="ab-kicker">a oferta</span>
@@ -591,8 +574,8 @@ document.addEventListener('click',function(e){
   </div>
 </section>
 
-<!-- 9. Quem ensina -->
-<section class="sec">
+<!-- 8. Quem ensina -->
+<section class="sec faixa">
   <div class="wrap ana">
     <figure class="ab-polaroid ab-folha ana__foto rv">
       <span class="ab-fita"></span>
@@ -613,15 +596,15 @@ document.addEventListener('click',function(e){
   </div>
 </section>
 
-<!-- 10. Dúvidas -->
-<section class="sec faixa">
+<!-- 9. Dúvidas -->
+<section class="sec">
   <div class="wrap">
     <div class="cab rv">
       <span class="ab-kicker">dúvidas frequentes</span>
       <h2>Antes de você perguntar</h2>
     </div>
     <div class="ab-faq">
-      <details><summary>Preciso saber desenhar?<i></i></summary><div class="ab-faq__resp"><p>Não. A maioria dos alunos da Ana chegou sem experiência nenhuma. O <span class="nowrap">e-book</span> começa pelo aquecimento do traço e sobe a dificuldade aos poucos.</p></div></details>
+      <details><summary>Preciso saber desenhar?<i></i></summary><div class="ab-faq__resp"><p>Não. A maioria dos alunos dos cursos e workshops da Ana chegou sem experiência nenhuma. O <span class="nowrap">e-book</span> começa pelo aquecimento do traço e sobe a dificuldade aos poucos.</p></div></details>
       <details><summary>Que material eu preciso?<i></i></summary><div class="ab-faq__resp"><p>Lápis e papel. A Ana fez todos os desenhos do <span class="nowrap">e-book</span> com lápis de escrever, de propósito, para ninguém ficar esperando o material ideal.</p></div></details>
       <details><summary>É um curso em vídeo?<i></i></summary><div class="ab-faq__resp"><p>Não. É um <span class="nowrap">e-book</span> em PDF, com tutoriais ilustrados passo a passo.</p></div></details>
       <details><summary>Como recebo o e-book?<i></i></summary><div class="ab-faq__resp"><p><span class="pend">O acesso chega no e-mail que você usar na compra, assim que o pagamento for confirmado.</span></p></div></details>
@@ -635,7 +618,7 @@ document.addEventListener('click',function(e){
   </div>
 </section>
 
-<!-- 11. Fechamento -->
+<!-- 10. Fechamento -->
 <section class="fim ab-malha tijolo">
   <div class="wrap">
     <span class="ab-kicker">sua vez</span>
