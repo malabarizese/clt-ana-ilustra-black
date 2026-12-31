@@ -164,9 +164,23 @@ a{color:inherit}
 .paginas__capa{width:100%;aspect-ratio:210/297;object-fit:cover;border:1px solid var(--linha);box-shadow:var(--sombra-folha)}
 
 /* Oferta */
-.oferta{display:grid;gap:var(--s7);align-items:center}
-.oferta__livro{max-width:300px;width:100%;margin:0 auto}
-.plano{position:relative;background:var(--papel-alto);border:1.5px solid var(--contorno);border-radius:var(--raio-xl);padding:var(--s6) var(--s5);display:flex;flex-direction:column;gap:var(--s4);max-width:520px;width:100%;margin:0 auto}
+.oferta{display:grid;gap:var(--s7) var(--s5);align-items:stretch}
+.plano__img{display:flex;align-items:flex-end;justify-content:center;height:220px;margin:0 0 var(--s2)}
+.plano__img img{width:auto;height:100%}
+.plano--aulas{border-width:3px;box-shadow:8px 8px 0 var(--lima)}
+.plano .ab-selo.plano__selo{position:absolute;top:0;left:var(--s5);transform:translateY(-50%);font-size:14px;line-height:20px}
+.plano .ab-btn{margin-top:auto}
+.plano__mais{color:var(--tinta-suave);font-size:14px;line-height:20px}
+.combo{gap:0}
+.combo .combo__livro{height:86%;position:relative;z-index:1;margin-right:-44px}
+/* o vídeo é ilustração em HTML: trocar por um quadro de aula de verdade quando a Ana mandar */
+.aula{position:relative;flex:0 1 264px;aspect-ratio:16/10;align-self:center;background:#fff;border:8px solid var(--tinta);border-radius:14px;overflow:hidden}
+.aula img{position:absolute;right:7%;top:-14%;width:52%;height:auto}
+.aula i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--lima);border:2px solid var(--contorno);display:grid;place-items:center}
+.aula i svg{width:24px;height:24px;margin-left:3px}
+.aula b{position:absolute;left:10px;right:10px;bottom:8px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--terracota) 34%,rgba(28,28,26,.18) 34%)}
+@media(max-width:479px){.combo .combo__livro{height:64%;margin-right:-28px}.aula i{width:44px;height:44px;margin:-22px 0 0 -22px}}
+.plano{position:relative;background:var(--papel-alto);border:1.5px solid var(--contorno);border-radius:var(--raio-xl);padding:var(--s6) var(--s5);display:flex;flex-direction:column;gap:var(--s4);max-width:560px;width:100%;margin:0 auto}
 .plano h3{font-size:24px;line-height:32px}
 .plano__sub{color:var(--tinta-suave);margin-top:calc(var(--s2) * -1)}
 .plano .ab-preco{gap:var(--s2) var(--s4);padding:var(--s2) 0}
@@ -229,12 +243,11 @@ a{color:inherit}
   .mapa__d--fachadas{--base:28%}
   .mapa__d--paisagens{--base:17%}
   .frase p{font-size:48px;line-height:48px}
-  .oferta{grid-template-columns:.8fr 1.2fr}
-  .oferta__livro{max-width:none}
-  .plano{margin:0}
 }
 @media (min-width:960px){
   .sec{padding:var(--s10) 0}
+  .oferta{grid-template-columns:1fr 1.12fr}
+  .plano{margin:0;max-width:none}
   .hero{padding:calc(var(--s11) + var(--s7)) 0 var(--s10)}
   .hero__grade{grid-template-columns:1.15fr .85fr}
   .hero h1{font-size:48px;line-height:48px}
@@ -259,12 +272,16 @@ a{color:inherit}
 </style>
 <script>
 /* ===== Configuração da oferta =====
-   preco: muda o preço em todos os pontos da página e nos eventos de rastreamento.
+   preco (do e-book e do e-book + aulas): muda o preço em todos os pontos da página e nos eventos de rastreamento.
    checkout: cole o link do checkout da Greenn. Com o link, os botões de compra ligam sozinhos
    e o aviso "Em breve" some. Sem ele, o botão da oferta fica desligado. */
 var EBOOK = {
-  preco: 25,        // provisório (L, 26/12/2026). Ex.: 19.9
-  checkout: ''      // ex.: 'https://payfast.greenn.com.br/XXXXXX'
+  preco: 19.9,      // fechado pela L em 30/12/2026
+  checkout: '',     // ex.: 'https://payfast.greenn.com.br/XXXXXX'
+  aulas: {          // opção "e-book + aulas"
+    preco: 67,      // total, já com o e-book, enquanto a Ana grava (L, 30/12/2026). Sobe com as 32 aulas prontas
+    checkout: ''    // link do checkout desta opção
+  }
 };
 </script>
 <meta name="p:domain_verify" content="4a7d545e2684c98b45a8b2964d389254"/>
@@ -300,10 +317,11 @@ fbq('track','ViewContent',{content_name:'E-book 30 Dias de Croquis',content_cate
 /* Clique em botão que leva ao checkout: InitiateCheckout com o valor do e-book */
 document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('a.js-comprar[href^="http"]'); if(!a) return;
-  var nome='E-book 30 Dias de Croquis';
-  fbq('track','InitiateCheckout',{content_name:nome,content_category:'ebook',value:EBOOK.preco,currency:'BRL'});
-  try{gtag('event','begin_checkout',{currency:'BRL',value:EBOOK.preco,items:[{item_name:nome}]})}catch(_){}
-  try{pintrk('track','addtocart',{value:EBOOK.preco,currency:'BRL'})}catch(_){}
+  var aulas=a.getAttribute('data-opcao')==='aulas', valor=aulas?EBOOK.aulas.preco:EBOOK.preco;
+  var nome='E-book 30 Dias de Croquis'+(aulas?' + aulas':'');
+  fbq('track','InitiateCheckout',{content_name:nome,content_category:'ebook',value:valor,currency:'BRL'});
+  try{gtag('event','begin_checkout',{currency:'BRL',value:valor,items:[{item_name:nome}]})}catch(_){}
+  try{pintrk('track','addtocart',{value:valor,currency:'BRL'})}catch(_){}
 },true);
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=914470052362036&ev=PageView&noscript=1" alt=""></noscript>
@@ -330,7 +348,7 @@ document.addEventListener('click',function(e){
       <p class="lead">O <span class="nowrap">e-book</span> da arquiteta Ana Baronceli para estudantes e profissionais de arquitetura e design. São 30 tutoriais passo a passo, e você só precisa de um lápis e de uma folha.</p>
       <div class="hero__cta">
         <a class="ab-btn ab-btn--grande ab-btn--nanquim js-comprar" href="#oferta">Quero o e-book <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
-        <p class="ab-btn-nota"><span class="pend"><span data-preco>R$&nbsp;25</span> à vista</span><span>PDF para celular, tablet ou impressão</span><span class="pend">Garantia de 7 dias</span></p>
+        <p class="ab-btn-nota"><span class="pend">A partir de <span data-preco>R$&nbsp;19,90</span></span><span>PDF para celular, tablet ou impressão</span><span class="pend">Garantia de 7 dias</span></p>
       </div>
       <p class="hero__prova"><img src="img/ana.jpg" alt="" width="96" height="96"><span><b>Mais de 3.000 alunos</b> já aprenderam a desenhar nos cursos e workshops da Ana. A maioria chegou sem experiência nenhuma.</span></p>
     </div>
@@ -546,31 +564,49 @@ document.addEventListener('click',function(e){
       <p>As vendas por esta página ainda não abriram. O botão abaixo começa a funcionar assim que a versão nova do <span class="nowrap">e-book</span> estiver pronta.</p>
     </div>
     <div class="oferta">
-      <img class="oferta__livro rv" src="img/livro-mesa.webp" alt="O e-book mostrado como livro sobre a mesa, ao lado de um lápis" loading="lazy" width="800" height="893">
       <article class="plano rv">
-        <h3><span class="nowrap">E-book</span> 30 Dias de Croquis</h3>
+        <div class="plano__img"><img src="img/livro.webp" alt="" loading="lazy" width="920" height="1042"></div>
+        <h3>Só o <span class="nowrap">e-book</span></h3>
         <p class="plano__sub">PDF com 30 tutoriais passo a passo</p>
         <div class="ab-preco pend">
-          <span class="ab-preco__valor"><span class="ab-preco__moeda">R$</span><span class="ab-preco__num" data-preco-num>25</span></span>
+          <span class="ab-preco__valor"><span class="ab-preco__moeda">R$</span><span class="ab-preco__num" data-preco-num>19,90</span></span>
           <span class="ab-preco__lado"><span class="ab-preco__de">pagamento único</span><span class="ab-preco__parcela">o <span class="nowrap">e-book</span> fica com você</span></span>
         </div>
         <ul class="ab-checks">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>30 tutoriais, um para cada dia</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Janelas, portas, fachadas, paisagens e mobiliários</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>O método da Ana: aquecimento, proporções, luz e sombra</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>PDF para ler no celular, no tablet ou imprimir</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span class="pend">Garantia de 7 dias</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>30 tutoriais ilustrados, um para cada dia</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>Janelas, portas, fachadas, paisagens e mobiliários</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>O método da Ana: aquecimento, proporções, luz e sombra</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>PDF para ler no celular, no tablet ou imprimir</span></li>
         </ul>
-        <a class="ab-btn ab-btn--grande js-comprar js-oferta" data-aberto="Quero o e-book" aria-disabled="true" role="link">Em breve</a>
+        <a class="ab-btn ab-btn--grande ab-btn--fantasma js-comprar js-oferta" data-opcao="ebook" data-aberto="Quero só o e-book" aria-disabled="true" role="link">Em breve</a>
         <p class="seguro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="pend">Pagamento seguro pela Greenn</span></p>
-        <div class="lacuna"><b>Falta</b>Link do checkout da Greenn (o <span class="nowrap">e-book</span> vai ser recadastrado lá). O preço de R$ 25 é provisório: em 2025 o <span class="nowrap">e-book</span> saía por R$ 19,90. Para trocar, mude o número no bloco EBOOK, no começo do arquivo.</div>
+      </article>
+      <article class="plano plano--aulas rv">
+        <span class="ab-selo plano__selo">Com aulas em vídeo</span>
+        <div class="plano__img combo"><img class="combo__livro" src="img/livro.webp" alt="" loading="lazy" width="920" height="1042"><div class="aula" aria-hidden="true"><img src="img/dia20-traco.webp" alt="" loading="lazy" width="721" height="1089"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></i><b></b></div></div>
+        <h3><span class="nowrap">E-book</span> + aulas</h3>
+        <p class="plano__sub">O PDF e 32 aulas em vídeo com a Ana</p>
+        <div class="ab-preco pend">
+          <span class="ab-preco__valor"><span class="ab-preco__moeda">R$</span><span class="ab-preco__num" data-preco-aulas-num>67</span></span>
+          <span class="ab-preco__lado"><span class="ab-preco__de">pagamento único</span><span class="ab-preco__parcela"><span class="nowrap">e-book</span> e aulas juntos</span></span>
+        </div>
+        <ul class="ab-checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>Tudo do <span class="nowrap">e-book</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>30 aulas em vídeo, uma para cada tutorial</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>Uma aula de traço, para soltar a mão antes de começar</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>Uma aula de materiais, para saber o que usar</span></li>
+        </ul>
+        <p class="plano__mais">As aulas entram por mais <b data-preco-dif>R$&nbsp;47,10</b>. Você começa com 9 e as outras chegam conforme a Ana grava. Com as 32 prontas, o preço sobe.</p>
+        <a class="ab-btn ab-btn--grande js-comprar js-oferta" data-opcao="aulas" data-aberto="Quero o e-book + aulas" aria-disabled="true" role="link">Em breve</a>
+        <p class="seguro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="pend">Pagamento seguro pela Greenn</span></p>
       </article>
     </div>
+    <div class="lacuna"><b>Falta</b>Criar as duas ofertas na Greenn e colar os links. Conferir se há 9 aulas no ar antes de ligar a venda. Falta um quadro de vídeo de verdade no lugar da ilustração.</div>
     <div class="garantia rv">
       <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4l10 4v7c0 6-4 10-10 13C10 25 6 21 6 15V8l10-4z"/><path d="M11 16l4 4 6-7"/></svg>
-      <p><b>Garantia de 7 dias.</b> <span class="pend">Se o <span class="nowrap">e-book</span> não for para você, peça o reembolso em até 7 dias depois da compra e receba o valor de volta.</span></p>
+      <p><b>Garantia de 7 dias.</b> <span class="pend">Se não for para você, peça o reembolso em até 7 dias depois da compra e receba o valor de volta.</span></p>
     </div>
-    <div class="lacuna"><b>Falta: condições</b>Garantia e formas de pagamento como ficarem no cadastro da Greenn (Pix, cartão, parcelas). Order bumps e aulas de upsell, se continuarem, entram no checkout e não nesta página.</div>
+    <div class="lacuna"><b>Falta: condições</b>Garantia e formas de pagamento como ficarem no cadastro da Greenn (Pix, cartão, parcelas). Para quem escolher só o <span class="nowrap">e-book</span>, as aulas aparecem de novo no checkout, como order bump.</div>
   </div>
 </section>
 
@@ -606,7 +642,7 @@ document.addEventListener('click',function(e){
     <div class="ab-faq">
       <details><summary>Preciso saber desenhar?<i></i></summary><div class="ab-faq__resp"><p>Não. A maioria dos alunos dos cursos e workshops da Ana chegou sem experiência nenhuma. O <span class="nowrap">e-book</span> começa pelo aquecimento do traço e sobe a dificuldade aos poucos.</p></div></details>
       <details><summary>Que material eu preciso?<i></i></summary><div class="ab-faq__resp"><p>Lápis e papel. A Ana fez todos os desenhos do <span class="nowrap">e-book</span> com lápis de escrever, de propósito, para ninguém ficar esperando o material ideal.</p></div></details>
-      <details><summary>É um curso em vídeo?<i></i></summary><div class="ab-faq__resp"><p>Não. É um <span class="nowrap">e-book</span> em PDF, com tutoriais ilustrados passo a passo.</p></div></details>
+      <details><summary>É um curso em vídeo?<i></i></summary><div class="ab-faq__resp"><p>O <span class="nowrap">e-book</span> é um PDF, com tutoriais ilustrados passo a passo. Se você prefere ver a Ana desenhando, a opção <span class="nowrap">e-book</span> + aulas traz 32 aulas em vídeo: 9 para começar e as outras conforme a Ana grava.</p></div></details>
       <details><summary>Como recebo o e-book?<i></i></summary><div class="ab-faq__resp"><p><span class="pend">O acesso chega no e-mail que você usar na compra, assim que o pagamento for confirmado.</span></p></div></details>
       <details><summary>Posso ler no celular?<i></i></summary><div class="ab-faq__resp"><p>Sim. O PDF abre no celular, no tablet e no computador. Se preferir, dá para imprimir.</p></div></details>
       <details><summary>Preciso desenhar todos os dias?<i></i></summary><div class="ab-faq__resp"><p>O <span class="nowrap">e-book</span> foi pensado para um desenho por dia, mas o arquivo é seu. Se a semana apertar, você retoma de onde parou.</p></div></details>
@@ -626,7 +662,7 @@ document.addEventListener('click',function(e){
     <h2 class="rv">Pega um lápis.<br> O primeiro croqui é <span class="nowrap">uma janela.</span></h2>
     <p class="lead rv">30 tutoriais passo a passo, um por dia, com a arquiteta Ana Baronceli.</p>
     <a class="ab-btn ab-btn--grande ab-btn--nanquim js-comprar" href="#oferta">Quero o e-book <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
-    <p class="ab-btn-nota"><span class="pend"><span data-preco>R$&nbsp;25</span> à vista</span><span class="pend">Garantia de 7 dias</span></p>
+    <p class="ab-btn-nota"><span class="pend">A partir de <span data-preco>R$&nbsp;19,90</span></span><span class="pend">Garantia de 7 dias</span></p>
   </div>
 </section>
 
@@ -654,23 +690,25 @@ document.addEventListener('click',function(e){
 (function(){
   var v = Number(EBOOK.preco) || 0;
   var num = (v % 1 === 0) ? String(v) : v.toFixed(2).replace('.', ',');
-  document.querySelectorAll('[data-preco]').forEach(function(e){ e.textContent = 'R$\u00a0' + num });
-  document.querySelectorAll('[data-preco-num]').forEach(function(e){ e.textContent = num });
-  var link = (EBOOK.checkout || '').trim();
-  if(!link) return;
-  /* leva UTMs e demais parâmetros da URL para o checkout */
-  try{
-    var u = new URL(link), q = new URLSearchParams(location.search); q.delete('rascunho');
-    q.forEach(function(val, k){ if(!u.searchParams.has(k)) u.searchParams.set(k, val) });
-    link = u.toString();
-  }catch(e){}
-  document.querySelectorAll('.js-comprar').forEach(function(b){
-    b.href = link;
-    if(b.classList.contains('js-oferta')){
-      b.removeAttribute('aria-disabled'); b.removeAttribute('role');
-      b.textContent = b.getAttribute('data-aberto');
-    }
+  var va = Number(EBOOK.aulas.preco) || 0;
+  function fmt(x){ return (x % 1 === 0) ? String(x) : x.toFixed(2).replace('.', ',') }
+  function por(sel, txt){ document.querySelectorAll(sel).forEach(function(e){ e.textContent = txt }) }
+  por('[data-preco]', 'R$\u00a0' + num); por('[data-preco-num]', num);
+  por('[data-preco-aulas-num]', fmt(va)); por('[data-preco-dif]', 'R$\u00a0' + fmt(va - v));
+  /* cada opção liga quando o link dela entra no bloco EBOOK; os outros botões da página levam à oferta */
+  var links = {ebook:EBOOK.checkout, aulas:EBOOK.aulas.checkout}, ligados = 0;
+  document.querySelectorAll('.js-oferta').forEach(function(b){
+    var link = (links[b.getAttribute('data-opcao')] || '').trim(); if(!link) return;
+    /* leva UTMs e demais parâmetros da URL para o checkout */
+    try{
+      var u = new URL(link), q = new URLSearchParams(location.search); q.delete('rascunho');
+      q.forEach(function(val, k){ if(!u.searchParams.has(k)) u.searchParams.set(k, val) });
+      link = u.toString();
+    }catch(e){}
+    b.href = link; b.removeAttribute('aria-disabled'); b.removeAttribute('role');
+    b.textContent = b.getAttribute('data-aberto'); ligados++;
   });
+  if(!ligados) return;
   var a = document.getElementById('abre'); if(a) a.hidden = true;
 })();
 
