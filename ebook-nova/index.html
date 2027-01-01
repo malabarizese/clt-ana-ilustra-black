@@ -141,15 +141,7 @@ a{color:inherit}
 .aulas__texto p{color:var(--tinta-suave)}
 .aulas__texto p b{color:var(--tinta);font-weight:600}
 .quadro{background:var(--papel-alto);border:1.5px solid var(--contorno);padding:var(--s5);display:grid;gap:var(--s4);max-width:520px;width:100%}
-.quadro__topo{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3)}
-.quadro__topo b{font-size:30px;line-height:36px;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
-.quadro__casas{display:grid;grid-template-columns:repeat(16,1fr);gap:var(--s1)}
-.quadro__casas i{aspect-ratio:1;border:1.5px solid var(--contorno);background:var(--papel-alto)}
-.quadro__casas i.on{background:var(--terracota)}
 .quadro .ab-checks li{padding:var(--s1) 0;min-height:0}
-.quadro .ab-checks li.falta svg{color:var(--grafite)}
-.quadro .ab-checks li.falta{color:var(--tinta-suave)}
-.quadro__pe{font-size:14px;line-height:20px;color:var(--tinta-suave)}
 
 /* 7. Oferta */
 .oferta{display:grid;gap:var(--s7) var(--s5);align-items:stretch}
@@ -231,7 +223,6 @@ body.ck-aberto .barra{display:none}
   .oferta__livro{display:block}
   .oferta--solo{grid-template-columns:.8fr 1.2fr}
   .rodape{padding-bottom:var(--s7)}
-  .quadro__casas{gap:var(--s2)}
 }
 @media (min-width:960px){
   .sec{padding:var(--s10) 0}
@@ -273,7 +264,7 @@ var EBOOK = {
   moeda: "R$", iso: "BRL", decimal: ",",
   preco: 19.9,      // só o e-book
   checkout: "https://payfast.greenn.com.br/220920/offer/QLcDl0",     // link do checkout da Greenn desta língua
-  aulas: { preco: 67, checkout: "", noAr: 9, total: 32 }   // e-book + aulas: total já com o e-book; noAr = aulas já na área de membros
+  aulas: { preco: 67, checkout: "", total: 32 }   // e-book + aulas: o preço já inclui o e-book
 };
 </script>
 <!-- RASTREAMENTO:INICIO -->
@@ -529,28 +520,25 @@ document.addEventListener('click',function(e){
 </section>
 
 
-<!-- 6. Aulas em vídeo: o que são e o que já está no ar -->
+<!-- 6. Aulas em vídeo -->
 <section class="sec faixa" id="aulas">
   <div class="wrap aulas">
     <div class="aulas__texto rv">
       <span class="ab-kicker">se você é mais visual</span>
       <h2>Quer ver a Ana desenhando? Leve as <span class="ab-grifo">aulas</span> junto</h2>
       <p class="lead">Cada tutorial do <span class="nowrap">e-book</span> ganha uma aula em vídeo. A Ana monta o desenho do primeiro traço à sombra, e você pausa para fazer o seu.</p>
-      <p>São <span data-total>32</span> aulas: uma para cada um dos 30 tutoriais, uma de materiais e uma de aquecimento de traço. <b><span data-noar>9</span> já estão no ar.</b> As outras <span data-faltam>23</span> entram na sua área de membros conforme a Ana grava, sem você pagar nada a mais.</p>
-      <p>Por isso o preço: <b><span data-preco-aulas>R$&nbsp;67</span> pelo <span class="nowrap">e-book</span> e pelas aulas enquanto a Ana grava.</b> Quando as <span data-total>32</span> estiverem no ar, ele sobe. As aulas acompanham o <span class="nowrap">e-book</span> e não são vendidas separadas.</p>
+      <p>As aulas acompanham o <span class="nowrap">e-book</span> e não são vendidas separadas. Os dois juntos saem por <b><span data-preco-aulas>R$&nbsp;67</span></b>.</p>
     </div>
     <div class="quadro rv">
-      <div class="quadro__topo"><span class="ab-rotulo">Aulas no ar</span><b><span data-noar>9</span> de <span data-total>32</span></b></div>
-      <div class="quadro__casas" id="casas" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <span class="ab-rotulo"><span data-total>32</span> aulas em vídeo</span>
       <ul class="ab-checks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>30 tutoriais, um para cada dia do <span class="nowrap">e-book</span></span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>Materiais: o que usar</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>Aquecimento de traço</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span><span data-tut>7</span> dos 30 tutoriais</span></li>
-        <li class="falta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span>Os outros <span data-faltam>23</span> tutoriais, em gravação</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>Acesso sem prazo: você assiste quando quiser</span></li>
       </ul>
-      <p class="quadro__pe">Você assiste quando quiser. O acesso não tem prazo.</p>
     </div>
-    <div class="lacuna"><b>Falta</b>Um quadro de aula de verdade (print de vídeo) para mostrar aqui. A Ana estimou terminar as aulas na primeira quinzena de janeiro; a página não promete data. Quando subir aula nova, mude o número em <code>noAr</code>, no bloco EBOOK.</div>
+    <div class="lacuna"><b>Falta</b>Um quadro de aula de verdade (print de vídeo) para mostrar aqui. Antes de ligar o botão do <span class="nowrap">e-book</span> com aulas, ler a nota do CONFIG no gera.py.</div>
   </div>
 </section>
 
@@ -586,7 +574,7 @@ document.addEventListener('click',function(e){
         <p class="seguro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Pagamento seguro pela Greenn</span></p>
       </article>
       <article class="plano plano--aulas rv">
-        <span class="ab-selo plano__selo">Preço de gravação</span>
+        <span class="ab-selo plano__selo">Mais completo</span>
         <h3><span class="nowrap">E-book</span> + aulas em vídeo</h3>
         <p class="plano__sub">O PDF e as <span data-total>32</span> aulas da Ana, na área de membros</p>
         <div class="ab-preco">
@@ -597,10 +585,9 @@ document.addEventListener('click',function(e){
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>Tudo da opção só com o <span class="nowrap">e-book</span></span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>Uma aula em vídeo para cada um dos 30 tutoriais</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>Aula de materiais e aula de aquecimento de traço</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span><span data-noar>9</span> aulas já no ar; as outras entram conforme a Ana grava</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>Acesso sem prazo</span></li>
         </ul>
-        <p class="plano__mais">As aulas entram por <b data-dif>R$&nbsp;47,10</b> a mais. O preço sobe quando as <span data-total>32</span> estiverem no ar.</p>
+        <p class="plano__mais">As aulas entram por <b data-dif>R$&nbsp;47,10</b> a mais.</p>
         <a class="ab-btn ab-btn--grande js-comprar js-oferta" data-opcao="aulas" data-aberto="Quero o e-book + aulas" aria-disabled="true" role="link">Em breve</a>
         <p class="seguro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Pagamento seguro pela Greenn</span></p>
       </article>
@@ -625,7 +612,6 @@ document.addEventListener('click',function(e){
       <details><summary><span>Preciso saber desenhar?</span><i></i></summary><div class="ab-faq__resp"><p>Não. A maioria dos alunos da Ana chegou sem experiência nenhuma. O <span class="nowrap">e-book</span> começa pelo aquecimento do traço e sobe a dificuldade aos poucos.</p></div></details>
       <details><summary><span>Que material eu preciso?</span><i></i></summary><div class="ab-faq__resp"><p>Lápis e papel.</p></div></details>
       <details><summary><span>Qual é a diferença entre as duas opções?</span><i></i></summary><div class="ab-faq__resp"><p>O <span class="nowrap">e-book</span> é um PDF com os 30 tutoriais ilustrados. Na opção com aulas você leva o mesmo PDF e mais <span data-total>32</span> vídeos em que a Ana faz cada desenho do começo ao fim.</p></div></details>
-      <details><summary><span>As <span data-total>32</span> aulas já estão prontas?</span><i></i></summary><div class="ab-faq__resp"><p>Ainda não. Hoje <span data-noar>9</span> estão no ar: materiais, aquecimento de traço e <span data-tut>7</span> tutoriais. As outras entram na área de membros conforme a Ana grava, e quem já comprou recebe todas sem pagar nada a mais.</p></div></details>
       <details><summary><span>Posso comprar só as aulas?</span><i></i></summary><div class="ab-faq__resp"><p>Não. As aulas acompanham o <span class="nowrap">e-book</span> e não são vendidas separadas.</p></div></details>
       <details><summary><span>Como recebo?</span><i></i></summary><div class="ab-faq__resp"><p>Pela Greenn. O PDF chega no e-mail usado na compra, assim que o pagamento for confirmado. Na opção com aulas, chega também o acesso à área de membros, onde ficam os vídeos.</p></div></details>
       <details><summary><span>Posso ler no celular?</span><i></i></summary><div class="ab-faq__resp"><p>Sim. O PDF abre no celular, no tablet e no computador. Se preferir, dá para imprimir.</p></div></details>
@@ -688,9 +674,7 @@ document.addEventListener('click',function(e){
   if(A){
     var va = Number(A.preco) || 0;
     por('[data-preco-aulas]', M + fmt(va)); por('[data-dif]', M + fmt(va - v)); partes(va, '[data-int-aulas]', '[data-cent-aulas]');
-    por('[data-total]', A.total); por('[data-noar]', A.noAr); por('[data-faltam]', A.total - A.noAr); por('[data-tut]', Math.max(0, A.noAr - 2));
-    var casas = document.getElementById('casas');
-    if(casas){ var h = ''; for(var k = 0; k < A.total; k++) h += k < A.noAr ? '<i class="on"></i>' : '<i></i>'; casas.innerHTML = h; }
+    por('[data-total]', A.total);
   }
   /* cada opção liga quando o link dela entra no bloco EBOOK; os outros botões da página levam à oferta */
   var links = {ebook: EBOOK.checkout, aulas: A ? A.checkout : ''}, ligados = 0;

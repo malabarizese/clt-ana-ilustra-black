@@ -141,15 +141,7 @@ a{color:inherit}
 .aulas__texto p{color:var(--tinta-suave)}
 .aulas__texto p b{color:var(--tinta);font-weight:600}
 .quadro{background:var(--papel-alto);border:1.5px solid var(--contorno);padding:var(--s5);display:grid;gap:var(--s4);max-width:520px;width:100%}
-.quadro__topo{display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3)}
-.quadro__topo b{font-size:30px;line-height:36px;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
-.quadro__casas{display:grid;grid-template-columns:repeat(16,1fr);gap:var(--s1)}
-.quadro__casas i{aspect-ratio:1;border:1.5px solid var(--contorno);background:var(--papel-alto)}
-.quadro__casas i.on{background:var(--terracota)}
 .quadro .ab-checks li{padding:var(--s1) 0;min-height:0}
-.quadro .ab-checks li.falta svg{color:var(--grafite)}
-.quadro .ab-checks li.falta{color:var(--tinta-suave)}
-.quadro__pe{font-size:14px;line-height:20px;color:var(--tinta-suave)}
 
 /* 7. Oferta */
 .oferta{display:grid;gap:var(--s7) var(--s5);align-items:stretch}
@@ -231,7 +223,6 @@ body.ck-aberto .barra{display:none}
   .oferta__livro{display:block}
   .oferta--solo{grid-template-columns:.8fr 1.2fr}
   .rodape{padding-bottom:var(--s7)}
-  .quadro__casas{gap:var(--s2)}
 }
 @media (min-width:960px){
   .sec{padding:var(--s10) 0}
@@ -643,9 +634,7 @@ document.addEventListener('click',function(e){
   if(A){
     var va = Number(A.preco) || 0;
     por('[data-preco-aulas]', M + fmt(va)); por('[data-dif]', M + fmt(va - v)); partes(va, '[data-int-aulas]', '[data-cent-aulas]');
-    por('[data-total]', A.total); por('[data-noar]', A.noAr); por('[data-faltam]', A.total - A.noAr); por('[data-tut]', Math.max(0, A.noAr - 2));
-    var casas = document.getElementById('casas');
-    if(casas){ var h = ''; for(var k = 0; k < A.total; k++) h += k < A.noAr ? '<i class="on"></i>' : '<i></i>'; casas.innerHTML = h; }
+    por('[data-total]', A.total);
   }
   /* cada opção liga quando o link dela entra no bloco EBOOK; os outros botões da página levam à oferta */
   var links = {ebook: EBOOK.checkout, aulas: A ? A.checkout : ''}, ligados = 0;
